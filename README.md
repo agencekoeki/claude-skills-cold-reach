@@ -1,23 +1,34 @@
-# claude-skills-cold-reach
-> 🇫🇷 La première bibliothèque francophone de Claude Skills pour la prospection B2B éthique. Architecture en couches, mode socratique intégré, voix industrielle française.
+# Kōeki Claude Skills B2B FR
+
+> 🇫🇷 La première bibliothèque francophone pour **piloter HubSpot et Lemlist via Claude** — calibrée pour les équipes B2B non-techniques, mode socratique intégré, voix industrielle française.
 
 [![Skills count](https://img.shields.io/badge/skills-7+-blue)](./skills)
-[![Meta-prompts](https://img.shields.io/badge/meta--prompts-2-purple)](./meta-prompts)
-[![Playbooks](https://img.shields.io/badge/playbooks-2+-green)](./playbooks)
+[![Playbooks](https://img.shields.io/badge/playbooks-14+-green)](./playbooks)
+[![Prompts orchestrés](https://img.shields.io/badge/prompts-150+-orange)](./playbooks)
 [![License](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 [![Claude.ai compatible](https://img.shields.io/badge/Claude.ai-compatible-blueviolet)](https://claude.ai)
 [![Claude Code compatible](https://img.shields.io/badge/Claude%20Code-compatible-blueviolet)](https://claude.com/claude-code)
 [![Made in France](https://img.shields.io/badge/Made%20in-France%20🇫🇷-blue)](https://koeki.fr)
 
-Construit par **[Sébastien Grillot](https://www.linkedin.com/in/sebastiengrillot)** — co-fondateur de **[Kōeki Agency](https://koeki.fr)** — agence SEO & IA basée à Tarascon (PACA, France). Certifications Qualiopi, CII, France Num.
+Construit par **[Sébastien Grillot](https://www.linkedin.com/in/consultant-seo-ia-automatisation)** — co-fondateur de **[Kōeki Agency](https://koeki.fr)** — agence SEO & IA basée à Tarascon (PACA, France). Certifications Qualiopi, CII, France Num.
+
+---
+
+## Ce que ce repo fait concrètement
+
+Tu as un compte HubSpot et/ou Lemlist. Tu veux les piloter via Claude (avec MCP) sans devenir admin technique. Tu veux des **prompts prêts à coller** qui font les opérations quotidiennes : audit, lancement de campagne, revue de pipeline, hygiène de données, A/B testing, gestion de replies.
+
+Ce repo te donne **150+ prompts opérationnels** organisés en **14 playbooks** (set-up CRM, lancement campagne, audit, etc.) + **7 skills d'expertise B2B** (cold copy, personas, lead magnet, etc.) + **2 méta-prompts** qui génèrent des skills custom calibrées sur TON HubSpot ou TON Lemlist.
+
+Le tout en français, calibré pour le B2B industriel européen, avec garde-fous RGPD natifs et **mode socratique** pour développer ta compétence au lieu de la déléguer aveuglément.
 
 ---
 
 ## Pourquoi ce repo existe
 
-L'écosystème Claude Skills est aujourd'hui dominé par des bibliothèques anglophones, calibrées pour le SaaS américain, conçues pour Claude Code, et orientées "production déléguée" : tu demandes, Claude produit, tu valides.
+L'écosystème Claude Skills 2025-2026 est dominé par des bibliothèques anglophones, calibrées pour le SaaS américain, conçues pour Claude Code, et orientées "production déléguée" : tu demandes, Claude produit, tu valides.
 
-Cette approche pose trois problèmes pour les équipes B2B francophones :
+Cette approche pose trois problèmes pour les équipes B2B francophones qui pilotent HubSpot et Lemlist :
 
 1. **Décalage culturel et linguistique.** Les skills anglophones imposent un ton corporate américain qui ne fonctionne pas en B2B industriel français (cycles longs, multi-décideurs, vouvoiement, certifications normatives, RGPD).
 
@@ -25,9 +36,49 @@ Cette approche pose trois problèmes pour les équipes B2B francophones :
 
 3. **Décalage philosophique.** La "production déléguée" peut accélérer une équipe expérimentée, mais déresponsabilise une équipe en apprentissage. Personne ne forme l'humain pendant ce temps.
 
-Cette bibliothèque répond aux trois.
+Cette bibliothèque répond aux trois — en se focalisant pragmatiquement sur **HubSpot et Lemlist** parce que c'est l'écosystème outbound B2B francophone le plus déployé.
 
-## Ce qui rend ces skills différentes
+---
+
+## Notre cœur opérationnel : HubSpot et Lemlist
+
+### Pourquoi ces deux outils en particulier
+
+- **HubSpot** : le CRM le plus déployé en PME et mid-market B2B français. Connecteur MCP officiel Anthropic disponible. Couverture complète du cycle de vente.
+- **Lemlist** : la plateforme d'outbound email B2B la plus populaire dans l'écosystème francophone. Connecteur MCP officiel Lemlist disponible (OAuth ou API key). Communauté française active.
+
+Ces deux outils branchés à Claude via MCP couvrent ~90% des opérations d'une équipe commerciale et marketing B2B en PME française.
+
+### Ce que tu peux faire avec les playbooks HubSpot
+
+- ✅ Set-up complet de HubSpot avant ta première campagne outbound
+- ✅ Lancement d'une campagne outbound depuis HubSpot (création deal, properties, listes, workflows)
+- ✅ Revue hebdo de pipeline en 5 minutes
+- ✅ Design d'un pipeline de deals B2B from scratch
+- ✅ Segmentation par ICP — création de smart lists
+- ✅ Reporting mensuel commercial structuré
+- ✅ Hygiène de données avancée (post set-up)
+- ✅ Tracking buying committee multi-décideurs sur deals long cycle
+
+### Ce que tu peux faire avec les playbooks Lemlist
+
+- ✅ Set-up complet de Lemlist avant ta première campagne
+- ✅ Lancement d'une campagne (de l'ICP à l'envoi)
+- ✅ Audit profond d'une campagne sous-performante
+- ✅ Remontée d'un domaine sender en difficulté
+- ✅ A/B testing systématique
+- ✅ Génération de leads lookalike depuis closed-won HubSpot
+
+### Plus deux méta-prompts pour personnaliser
+
+- **`meta-prompt-hubspot-skill-creator`** : interview + lecture de TON HubSpot via MCP → génère une skill HubSpot custom calibrée sur ton portail, tes pipelines, tes properties, tes conventions.
+- **`meta-prompt-lemlist-skill-creator`** : pareil pour Lemlist.
+
+Tu passes ce méta-prompt à Claude en début de mission. En 30 minutes tu as une skill custom de ton compte. À chaque session future, Claude connaît ta maison.
+
+---
+
+## Ce qui rend ces playbooks et skills différents
 
 ### 🇫🇷 Voix industrielle B2B française
 
@@ -35,14 +86,14 @@ Vouvoiement, vocabulaire technique précis, preuves avant promesses, registre ad
 
 ### 🏗️ Architecture en couches explicite
 
-Les skills s'empilent en 4 couches qui s'enrichissent l'une l'autre :
+Les composants s'empilent en 4 couches qui s'enrichissent l'une l'autre :
 
 ```
-Couche 1 — Expertise générique           (skills B2B universelles)
+Couche 1 — Expertise générique           (7 skills B2B universelles)
    ↓
 Couche 2 — Méta-prompts                  (génèrent des skills custom par entreprise)
    ↓
-Couche 3 — Playbooks d'orchestration     (séquencent l'usage des skills)
+Couche 3 — Playbooks d'orchestration     (150+ prompts HubSpot/Lemlist orchestrés)
    ↓
 Couche 4 — Références méthodologiques    (matière brute, méthodes validées)
 ```
@@ -51,31 +102,25 @@ Voir [ARCHITECTURE.md](./ARCHITECTURE.md) pour le détail.
 
 ### 🐚 Pattern Coquille/Hub (zéro redondance)
 
-Chaque skill hérite d'une **Coquille** commune (voix, anti-patterns universels, garde-fous RGPD, format de sortie). La skill elle-même ne contient que ce qui lui est spécifique. Résultat : mise à jour de la voix sans toucher 30 fichiers, cohérence garantie entre toutes les skills.
-
-Pattern hérité des architectures Kōcori SaaS de Kōeki Agency.
+Chaque skill et playbook hérite d'une **Coquille** commune (voix, anti-patterns universels, garde-fous RGPD, format de sortie). Le contenu spécifique ne contient que ce qui lui est propre.
 
 ### 🧠 Mode socratique intégré (différenciation principale)
 
-C'est notre vraie singularité. Sur chaque skill, un mode **socratique** est activable. Au lieu de produire l'output, Claude pose les questions structurées qui font émerger la connaissance chez l'utilisateur. Tu sors de la session avec une compétence renforcée, pas seulement avec un livrable.
+C'est notre vraie singularité. Sur chaque skill et chaque playbook, un mode **socratique** est activable. Au lieu de produire l'output, Claude pose les questions structurées qui font émerger la connaissance chez l'utilisateur.
 
-> Ces skills sont conçues pour devenir un peu moins utiles à chaque fois que tu les utilises.
-
-Voir [agents/agent-socratic-mode.md](./agents/agent-socratic-mode.md) pour le détail.
+> Ces skills et playbooks sont conçus pour devenir un peu moins utiles à chaque fois que tu les utilises.
 
 ### 📊 Évaluation continue intégrée
 
-Chaque skill est livrée avec ses test cases (`evals/skill-name.json`) et un benchmark before/after. Pas de skill publiée sans validation quantitative. Pattern inspiré du `skill-creator` officiel d'Anthropic.
-
-Voir [evals/EVAL_FRAMEWORK.md](./evals/EVAL_FRAMEWORK.md) pour le détail.
+Chaque skill est livrée avec ses test cases (`evals/skill-name.json`) et un benchmark before/after. Pas de skill publiée sans validation quantitative.
 
 ### ⚖️ Éthique cognitive explicite
 
-Frontière claire entre biais cognitifs éthiques (réciprocité, preuve sociale, autorité) et manipulation (fausse rareté, fausse urgence, manipulation émotionnelle). Documentée par skill, vérifiable par utilisateur.
+Frontière claire entre biais cognitifs éthiques et manipulation. Documentée par composant, vérifiable par utilisateur.
 
 ### 🇪🇺 RGPD français/européen explicite
 
-Couverture complète : base légale d'intérêt légitime B2B, mentions obligatoires, droits du destinataire (accès, opposition, effacement), cas particuliers industriels (NDA, marchés publics, défense, ITAR/EAR).
+Couverture complète : base légale d'intérêt légitime B2B, mentions obligatoires, droits du destinataire, cas particuliers industriels (NDA, marchés publics, défense, ITAR/EAR).
 
 ---
 
@@ -83,77 +128,30 @@ Couverture complète : base légale d'intérêt légitime B2B, mentions obligato
 
 ### Sur Claude.ai (recommandé pour équipes non-techniques)
 
-1. Va sur claude.ai → Settings → Capabilities → active "Code execution"
-2. Settings → Features → Skills
-3. Pour chaque skill que tu veux utiliser :
-   - Télécharge le dossier de la skill depuis ce repo
-   - Zippe le dossier (avec son SKILL.md à la racine du zip)
-   - Upload via "Upload Skill"
-
-Ou utilise les skills comme **knowledge base** dans un Claude Project (méthode plus simple, voir [playbooks/setup-claude-project.md](./playbooks/setup-claude-project.md)).
+1. claude.ai → Settings → Capabilities → active "Code execution"
+2. Connecte les MCP officiels :
+   - HubSpot via le connecteur Anthropic
+   - Lemlist via `https://app.lemlist.com/mcp` (OAuth)
+3. Crée un Project "Cold Reach B2B"
+4. Upload les SKILL.md + playbooks dans la knowledge base du Project
+5. Lance une conversation et invoque par nom : *"Lance le playbook setup-crm-outreach"*
 
 ### Sur Claude Code (recommandé pour développeurs)
 
 ```bash
-git clone https://github.com/sebastiengrillot/koeki-claude-skills-b2b-fr.git
-cp -r koeki-claude-skills-b2b-fr/skills/* ~/.claude/skills/
-```
-
-Ou comme plugin :
-```bash
-/plugin marketplace add sebastiengrillot/koeki-claude-skills-b2b-fr
-/plugin install koeki-b2b@koeki-claude-skills-b2b-fr
+git clone https://github.com/agencekoeki/claude-skills-cold-reach.git
+cp -r claude-skills-cold-reach/skills/* ~/.claude/skills/
 ```
 
 ---
 
-## Skills disponibles
+## Roadmap
 
-### Couche 1 — Skills d'expertise B2B générique
-
-| Skill | Description | Mode socratique |
-|---|---|---|
-| `b2b-personas-jtbd` | Construit des personas B2B avec Jobs-To-Be-Done + buying committee | ✅ |
-| `b2b-lead-magnet` | Conçoit des lead magnets B2B qui convertissent en 2026 | ✅ |
-| `b2b-cold-copy-psy` | Cold copy persuasif éthique (frameworks + biais cognitifs) | ✅ |
-| `b2b-reply-handling` | Gestion des replies prospects (11 types d'objections) | ✅ |
-| `hubspot-pipeline-b2b` | Pipelines HubSpot B2B propres + hygiène + forecast | ✅ |
-| `lemlist-deliverability` | Délivrabilité Lemlist (Lemwarm, SPF/DKIM/DMARC, domaines) | ✅ |
-| `lemlist-audit-campagne` | Audit de campagne Lemlist en 5 dimensions | ✅ |
-
-### Couche 2 — Méta-prompts (génèrent des skills custom)
-
-| Méta-prompt | Description |
-|---|---|
-| `meta-prompt-hubspot-skill-creator` | Interview + lecture HubSpot via MCP → skill HubSpot personnalisée par entreprise |
-| `meta-prompt-lemlist-skill-creator` | Interview + lecture Lemlist via MCP → skill Lemlist personnalisée par entreprise |
-
-### Couche 3 — Playbooks d'orchestration
-
-| Playbook | Description |
-|---|---|
-| `playbook-setup-crm-outreach` | Mettre HubSpot au carré en 6 phases avant lancement d'une campagne outbound |
-| `playbook-setup-lemlist-outreach` | Mettre Lemlist au carré avant lancement d'une campagne outbound |
-
-### Couche 4 — Références méthodologiques
-
-Documents de référence (frameworks, benchmarks, méthodes validées) utilisables comme contexte permanent dans les Projects Claude. Voir [references/](./references).
-
----
-
-## Pour qui c'est conçu
-
-### Cibles principales
-- **Agences SEO / IA** francophones qui accompagnent des clients B2B
-- **Organismes de formation Qualiopi** qui forment à l'IA appliquée au marketing
-- **Équipes commerciales et marketing en PME industrielle B2B** française
-- **Consultants indépendants** en growth, RevOps, marketing B2B
-- **Formateurs IA** qui cherchent du matériel pédagogique calibré pour leurs stagiaires
-
-### À éviter si
-- Tu veux générer du B2C, e-commerce généraliste, ou crypto
-- Ton marché cible est anglophone à 100%
-- Tu cherches une bibliothèque exhaustive multi-domaines (préfère [Composio awesome-claude-skills](https://github.com/ComposioHQ/awesome-claude-skills) ou [Anthropic skills](https://github.com/anthropics/skills))
+- **v0.1** (en cours) — Fondations : architecture, Coquille, 4 sous-agents, framework d'évaluation
+- **v1.0** (Phase 2-3) — 7 skills d'expertise + 2 méta-prompts + 6 playbooks phare (3 HubSpot + 3 Lemlist)
+- **v1.1** (Phase 4) — 8 playbooks restants + 5 références méthodologiques
+- **v1.2** (Q3 2026) — Skills socratiques pures + extensions ClickUp / Pipedrive
+- **v2.0** (2027) — Extension SEO francophone (E-E-A-T, YMYL, GEO)
 
 ---
 
@@ -163,7 +161,7 @@ Documents de référence (frameworks, benchmarks, méthodes validées) utilisabl
 
 Plus de 16 ans d'expérience en SEO depuis 2008/2009. Master 2 en Management de Projets Informatiques (ESIEE-IT). Linux depuis 2000. Intervenant WordCamp Paris 2015 et WordCamp Bordeaux 2017.
 
-Kōeki Agency est certifiée **Qualiopi** (formation professionnelle), **CII** (Crédit d'Impôt Innovation), **France Num**, et accompagne les organismes de formation, CCI, PME industrielles et plateformes médicales sur leurs stratégies SEO et IA.
+Kōeki Agency est certifiée **Qualiopi**, **CII**, **France Num**, et accompagne les organismes de formation, CCI, PME industrielles et plateformes médicales sur leurs stratégies SEO et IA.
 
 **Spécialités** : formation IA appliquée (CCI, BIP Info Pro, Structa Industries, Alfie Formation), SEO YMYL/E-E-A-T pour plateformes santé (Hospitalidée), prospection outbound B2B éthique, automatisation marketing via Claude Code et MCP.
 
@@ -173,26 +171,27 @@ Kōeki Agency est certifiée **Qualiopi** (formation professionnelle), **CII** (
 - **Boostacademy.ai** — catalogue de formations IA (build in public)
 - **Livre "0 Clic"** — l'impact de l'IA sur le trafic web et le zero-click search
 
-**Contact** : [sebastien@koeki.fr](mailto:sebastien@koeki.fr) | [LinkedIn](https://www.linkedin.com/in/sebastiengrillot) | [Twitter/X](https://twitter.com/sebastiengrillot) | [koeki.fr](https://koeki.fr)
+**Contact** : [hello@koeki.fr](mailto:hello@koeki.fr) | [LinkedIn](https://www.linkedin.com/in/consultant-seo-ia-automatisation) | [koeki.fr](https://koeki.fr)
 
 ---
 
-## Roadmap
+## Pour qui c'est conçu
 
-- **v1.0** (en cours) — 7 skills d'expertise B2B + 2 méta-prompts + 2 playbooks + framework d'évaluation
-- **v1.1** (Q3 2026) — Skills socratiques pures (positionnement, stratégie Q, debrief formation)
-- **v1.2** (Q4 2026) — Intégration MCP avancée (LinkedIn, Calendar, Drive)
-- **v2.0** (2027) — Extension vers le SEO francophone (skills E-E-A-T, YMYL, content GEO)
+- **Agences SEO / IA** francophones qui accompagnent des clients B2B sur HubSpot/Lemlist
+- **Organismes de formation Qualiopi** qui forment à l'IA appliquée au marketing B2B
+- **Équipes commerciales et marketing en PME industrielle B2B** française
+- **Consultants indépendants** en growth, RevOps, marketing B2B
+- **Formateurs IA** qui cherchent du matériel pédagogique calibré pour leurs stagiaires
 
 ---
 
 ## Contribuer
 
-Voir [CONTRIBUTING.md](./CONTRIBUTING.md). Toutes les contributions sont bienvenues, en particulier :
-- Nouvelles skills pour secteurs B2B francophones spécifiques (santé, défense, aéronautique, énergie)
-- Skills socratiques pures (qui ne produisent pas, mais font penser)
-- Tests d'évaluation supplémentaires
-- Traductions vers d'autres langues francophones (Québec, Belgique, Suisse, Afrique)
+Voir [CONTRIBUTING.md](./CONTRIBUTING.md). Contributions bienvenues, en particulier :
+- Nouveaux playbooks pour autres outils B2B (Pipedrive, Brevo, ActiveCampaign)
+- Skills pour secteurs B2B francophones spécifiques (santé, défense, aéronautique)
+- Skills socratiques pures
+- Traductions vers Québec, Belgique, Suisse, Afrique francophone
 
 ---
 
@@ -204,9 +203,9 @@ MIT — voir [LICENSE](./LICENSE).
 
 ## Citations et inspirations
 
-Ce repo s'inspire (sans copier) du travail des pionniers de l'écosystème Claude Skills 2025-2026 :
-- **Anthropic** — [skill-creator officiel](https://github.com/anthropics/skills) et standard Agent Skills
-- **Tom Granot** — [hubspot-admin-skills](https://github.com/TomGranot/hubspot-admin-skills) pour la logique audit/plan/execute/maintain
+Ce repo s'inspire (sans copier) du travail des pionniers 2025-2026 :
+- **Anthropic** — skill-creator officiel et standard Agent Skills
+- **Tom Granot** — [hubspot-admin-skills](https://github.com/TomGranot/hubspot-admin-skills) pour la logique audit/plan/execute/maintain (32 skills HubSpot)
 - **Lemlist** — [lemlist.com/claude-skills](https://www.lemlist.com/claude-skills) pour les playbooks B2B éprouvés sur 244K+ campagnes
 - **Joseph Deville** — [GTMClaudSkills](https://github.com/josephdeville/GTMClaudSkills) pour l'approche GTM engineering
 
@@ -216,4 +215,4 @@ L'angle francophone industriel B2B, le pattern Coquille/Hub, le mode socratique 
 
 **Made with ❤️ et 🤔 in Tarascon, Provence, France.**
 
-*Une production [Kōeki Agency](https://koeki.fr) — par [Sébastien Grillot](https://www.linkedin.com/in/sebastiengrillot).*
+*Une production [Kōeki Agency](https://koeki.fr) — par [Sébastien Grillot](https://www.linkedin.com/in/consultant-seo-ia-automatisation).*

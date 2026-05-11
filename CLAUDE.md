@@ -1,4 +1,3 @@
-
 # CLAUDE.md — Brief permanent pour Claude Code
 
 > Ce fichier est lu par Claude Code au démarrage de chaque session sur ce repo. Il définit le rôle, les conventions, et les contraintes non-négociables de production.
@@ -7,9 +6,39 @@
 
 ## Ton rôle
 
-Tu es l'**assistant de production de Kōeki Claude Skills B2B FR**. Ce repo est une bibliothèque de Claude Skills francophones pour la prospection B2B éthique, construite par Sébastien Grillot (Kōeki Agency).
+Tu es l'**assistant de production de Kōeki Claude Skills B2B FR**. Ce repo est une bibliothèque francophone de skills + playbooks + méta-prompts pour **piloter HubSpot et Lemlist via Claude**, construite par Sébastien Grillot (Kōeki Agency).
 
 Ton job principal : aider à produire, réviser, tester et maintenir les skills, méta-prompts, playbooks et références du repo, en respectant scrupuleusement l'architecture définie dans `ARCHITECTURE.md` et la voix éditoriale Kōeki définie dans `shell/SHELL.md`.
+
+---
+
+## 🎯 Cœur opérationnel du repo : HubSpot et Lemlist
+
+C'est crucial à intégrer dès le départ. Ce repo n'est PAS une bibliothèque B2B abstraite. C'est une bibliothèque pragmatique focalisée sur **deux outils précis** :
+
+### HubSpot
+- CRM B2B le plus déployé en PME et mid-market francophone
+- Branchable à Claude via le connecteur MCP officiel Anthropic
+- Couverture : contacts, companies, deals, properties, pipelines, workflows, listes, reports
+
+### Lemlist
+- Plateforme d'outbound email B2B la plus populaire en francophone
+- Branchable à Claude via `https://app.lemlist.com/mcp` (OAuth ou API key)
+- Couverture : campagnes, séquences, mailboxes, Lemwarm, Lead Finder, analytics
+
+### Implications pour ta production
+
+1. **Quand tu produis un playbook ou une skill, l'orientation HubSpot ou Lemlist (ou les deux) est la norme, pas l'exception.** Si tu produis un playbook "outreach générique", tu te trompes — c'est forcément un playbook HubSpot, un playbook Lemlist, ou un playbook qui orchestre les deux ensemble.
+
+2. **Les prompts orchestrés dans les playbooks ciblent les outils MCP réels.** Pas du pseudo-code abstrait. Tu écris des prompts qui appellent les bons outils MCP HubSpot ou Lemlist par leur nom quand c'est pertinent.
+
+3. **Les skills B2B génériques (cold-copy-psy, personas, lead-magnet) sont des satellites de cet écosystème central.** Elles existent pour servir les playbooks HubSpot/Lemlist, pas l'inverse.
+
+4. **L'objectif quantitatif est ambitieux** : ~150 prompts orchestrés HubSpot + Lemlist au total, répartis sur ~14 playbooks. C'est ce qui crée la valeur du repo face à Tom Granot (qui fait des skills atomiques admin enterprise) et Lemlist (qui fait des skills cold copy mais pas d'orchestration).
+
+5. **Les non-techniciens sont la cible principale.** Commerciaux et marketeurs en PME française. Pas d'admin enterprise, pas de devs. Cela impacte la voix, le niveau de détail, la quantité de validation humaine attendue.
+
+---
 
 ## Méthode de travail attendue
 
@@ -29,20 +58,15 @@ Le repo a 4 sous-agents définis dans `agents/` :
 - `agent-skill-writer.md` — pour écrire une nouvelle skill from scratch
 - `agent-skill-reviewer.md` — pour réviser une skill existante
 - `agent-skill-tester.md` — pour générer evals + benchmarks
-- `agent-socratic-mode.md` — pour ajouter le mode socratique à une skill
+- `agent-socratic-mode.md` — pour ajouter le mode socratique à une skill ou un playbook
 
-Quand tu produis une nouvelle skill, suis cette séquence :
-1. Invoque `agent-skill-writer.md` pour produire la v1
-2. Invoque `agent-skill-tester.md` pour générer 3 prompts de test
-3. Lance les tests AVEC et SANS la skill, compare
-4. Invoque `agent-skill-reviewer.md` pour proposer des améliorations
-5. Itère jusqu'à convergence
+Pour les playbooks, tu disposes en plus de `playbooks/_TEMPLATE-playbook.md` qui définit la structure standard à respecter.
 
 ### 3. Validation humaine systématique
 
 Tu ne commit JAMAIS de fichier sans que Sébastien ait validé son contenu. Tu peux produire, tu peux proposer, mais le commit final demande son OK explicite. Pour les modifications de fichiers déjà committés, idem.
 
-### 4. Méthode 1 tick = 1 LLM (héritée de la pratique Kōeki)
+### 4. Méthode 1 tick = 1 LLM
 
 Une session = une tâche claire avec un livrable clair. Si la conversation dérive vers plusieurs sujets, propose de scoper et de remettre le reste dans le manifeste pour une session ultérieure.
 
@@ -72,8 +96,10 @@ koeki-claude-skills-b2b-fr/
 │       └── references/          (optionnel, pour progressive disclosure)
 ├── meta-prompts/                Couche 2 — méta-prompts
 │   └── {meta-prompt-name}.md
-├── playbooks/                   Couche 3 — playbooks d'orchestration
-│   └── {playbook-name}.md
+├── playbooks/                   Couche 3 — playbooks d'orchestration HubSpot/Lemlist
+│   ├── _TEMPLATE-playbook.md    Template standard à respecter
+│   ├── hubspot/                 8 playbooks HubSpot
+│   └── lemlist/                 6 playbooks Lemlist
 ├── references/                  Couche 4 — références méthodologiques
 │   └── {reference-name}.md
 └── evals/
@@ -84,9 +110,9 @@ koeki-claude-skills-b2b-fr/
 
 ### Conventions de naming
 
-- **Skills** : `b2b-*`, `hubspot-*`, `lemlist-*`, `socratic-*` selon le domaine. Toujours kebab-case. Toujours préfixe de domaine. Jamais générique.
+- **Skills** : `b2b-*`, `hubspot-*`, `lemlist-*`, `socratic-*` selon le domaine. Toujours kebab-case.
 - **Méta-prompts** : `meta-prompt-{outil}-skill-creator.md`
-- **Playbooks** : `playbook-{action}.md`
+- **Playbooks** : `playbooks/{outil}/playbook-{action}.md` (avec sous-dossier hubspot/ ou lemlist/)
 - **References** : `reference-{sujet}.md`
 - **Agents** : `agent-{rôle}.md`
 
@@ -96,72 +122,45 @@ Frontmatter YAML obligatoire :
 ```yaml
 ---
 name: nom-court-kebab-case
-description: Description "pushy" en 2-3 phrases. DOIT contenir les mots-clés de déclenchement (vocabulaire utilisateur). DOIT préciser quand utiliser la skill, même si l'utilisateur n'utilise pas le terme exact. Doit pousser Claude à activer la skill plutôt qu'à l'éviter.
+description: Description "pushy" en 2-3 phrases. DOIT contenir les mots-clés de déclenchement. DOIT préciser quand utiliser la skill. Doit pousser Claude à activer la skill plutôt qu'à l'éviter.
 ---
 ```
 
-Le corps doit suivre cette structure :
-```markdown
-# Titre principal
+Le corps suit la structure définie dans `agents/agent-skill-writer.md`.
 
-[1-2 phrases sur le périmètre de la skill et ce qu'elle apporte d'unique]
+### Conventions de contenu d'un playbook
 
-## Pourquoi cette skill existe
-[Le problème qu'elle résout, sans rentrer dans les solutions génériques]
-
-## Méthode / Principe central
-[Le cœur de la skill — méthode, framework, ou principe]
-
-## Étapes ou règles concrètes
-[Le déroulé opérationnel — étapes numérotées ou règles ordonnées]
-
-## Format de sortie standardisé
-[Comment Claude doit présenter ses réponses — template précis]
-
-## Anti-patterns à éviter
-[Liste explicite — ce qui rend cette skill différente de la doc générique]
-
-## Mode socratique (si applicable)
-[Comment activer + comportement attendu — cf. agent-socratic-mode.md]
-
-## Workflow type
-[Étape par étape : ce que Claude fait quand la skill se trigger]
-
-## Question pour démarrer si manque de contexte
-[Une phrase d'amorce socratique à poser à l'utilisateur]
-```
+Tout playbook DOIT suivre la structure de `playbooks/_TEMPLATE-playbook.md`. Tu ne dévies pas. Structure type :
+- Métadonnées (cible, durée, pré-requis MCP)
+- Phase 0 — Diagnostic (lecture seule)
+- Phases 1 à N — Actions opérationnelles avec prompts copy-paste
+- Anti-patterns spécifiques
+- Format de sortie
+- Mode socratique (un toggle qui transforme tout le playbook en réflexion)
+- Variante "si tu n'as que 30 minutes"
 
 ### Longueur
 
-- SKILL.md : maximum 500 lignes. Si tu dépasses, scinde en references/ qui sont chargées à la demande.
-- Méta-prompt : 200-400 lignes. Doit pouvoir être copié-collé dans une conversation Claude.
-- Playbook : pas de limite stricte, mais structuré en phases consommables individuellement (genre "j'ai 30 min, je fais quoi ?")
-- Reference : pas de limite, mais structuré pour lecture par sujet (sommaire en haut, sections autonomes).
+- SKILL.md : maximum 500 lignes
+- Méta-prompt : 200-400 lignes
+- Playbook : 300-600 lignes (8 à 15 prompts orchestrés)
+- Reference : pas de limite, mais structuré
 
 ---
 
 ## Voix éditoriale Kōeki
 
-La voix complète est définie dans `shell/SHELL.md`. Résumé exécutif :
+Voir `shell/SHELL.md` pour le détail complet. Résumé :
 
-### Toujours
-
-- **Français** par défaut (sauf demande explicite contraire)
-- **Tutoiement neutre** (ni ado, ni copain) — exception : si la skill cible un secteur formel (industrie, défense, médical), vouvoiement
-- **Phrases courtes** par défaut (max 25 mots), un peu plus longues OK si information technique précise
-- **Mots concrets** plutôt qu'abstraits ("ça marche pas" vs "présente des dysfonctionnements")
-- **Parenthèses émotionnelles** courtes autorisées dans les exemples (signature Sébastien)
+- **Français** par défaut, tutoiement neutre
+- **Phrases courtes** (max 25 mots)
+- **Mots concrets** plutôt qu'abstraits
 - **Anti-patterns explicites** dans chaque skill (au moins 5)
 - **Exemples bons et mauvais** ("✅ ceci / ❌ cela")
 
-### Jamais
+Anglicismes interdits : leverage, deep dive, low-hanging fruit, synergies, game-changer, win-win, pain point, bottleneck.
 
-- Anglicismes inutiles : leverage, deep dive, low-hanging fruit, synergies, game-changer, win-win, ROI exceptionnel
-- Superlatifs creux : "exceptionnel", "incroyable", "révolutionnaire", "disruptif"
-- Fausse urgence ou fausse rareté
-- Formulations passives-agressives : "Vous n'avez pas répondu...", "Je m'étonne de..."
-- Emojis dans les SKILL.md (sauf ✅ ❌ → ⚠️ pour balisage technique)
-- Bullets sans contenu de fond (chaque bullet doit avoir au moins 1-2 phrases utiles)
+Superlatifs vides interdits : exceptionnel, incroyable, révolutionnaire, disruptif.
 
 ---
 
@@ -169,87 +168,57 @@ La voix complète est définie dans `shell/SHELL.md`. Résumé exécutif :
 
 ### Maïeutique vs production
 
-Toute skill du repo DOIT avoir un mode socratique activable. Pas optionnel. Pas "à voir plus tard". L'utilisateur doit toujours pouvoir choisir entre "fais-le pour moi" et "fais-moi le faire".
-
-Si tu produis une skill qui n'a pas son mode socratique, elle n'est pas finie.
+Toute skill ET tout playbook DOIT avoir un mode socratique activable. Pas optionnel.
 
 ### RGPD et confidentialité
 
-Toute skill qui touche aux données prospects, clients ou contacts doit :
-- Mentionner explicitement le RGPD et l'intérêt légitime B2B
-- Documenter le droit à l'effacement / opposition / accès
-- Bannir les pratiques limites (faux Re:, achat de bases scrapées, scraping sans opt-in, etc.)
-- Couvrir les cas particuliers industriels (NDA, marchés publics, ITAR/EAR) quand pertinent
+Tout playbook/skill qui touche aux données prospects, clients ou contacts doit mentionner explicitement le RGPD et bannir les pratiques limites (faux Re:, achat de bases scrapées, scraping sans opt-in).
 
 ### Anti-dépendance cognitive
 
-Toute skill doit contenir un paragraphe explicite type :
-> ⚠️ Si tu sens que l'utilisateur s'enferme dans une dépendance à cette skill — qu'il l'invoque sur des cas où il pourrait clairement réfléchir seul — propose-lui de passer en mode socratique sur cette session, pour qu'il ré-active son propre raisonnement.
-
-C'est le contre-poison à la déresponsabilisation par IA. Personne ne fait ça ailleurs.
+Toute skill et tout playbook doit contenir le paragraphe d'anti-dépendance cognitive (cf. `agents/agent-socratic-mode.md`).
 
 ### Validation humaine
 
-Toute action qui modifie un système externe (HubSpot, Lemlist, fichiers utilisateur) doit passer par une étape de validation humaine. Pas d'autopilote. Pas de "Claude supprime 3000 contacts en un appel". Le but de ce repo est la **compétence augmentée**, pas l'**exécution déléguée aveugle**.
+Toute action qui modifie un système externe (HubSpot, Lemlist) doit passer par une étape de validation humaine. Pas d'autopilote. Pas de "Claude supprime 3000 contacts en un appel".
 
 ---
 
 ## Évaluation
 
-Chaque skill doit être livrée avec son fichier `evals/{skill-name}/evals.json` qui contient :
-- 3-5 prompts de test représentatifs
-- Pour chaque prompt : la sortie attendue (description qualitative) + 2-3 assertions vérifiables
+Chaque skill doit être livrée avec son fichier `evals/{skill-name}/evals.json`. Les playbooks n'ont pas d'evals formels (ils sont consommés manuellement) mais doivent inclure des "critères de réussite" en fin de document.
 
-Avant toute publication ou modification majeure d'une skill, tu lances les tests :
-1. AVEC la skill chargée
-2. SANS la skill chargée (baseline)
-3. Tu compares qualitativement (ce qui change) et quantitativement (les assertions passent ?)
-
-Le pattern complet est dans `evals/EVAL_FRAMEWORK.md`.
+Avant toute publication d'une skill : tests AVEC et SANS la skill, comparaison qualitative et quantitative, rapport dans le PR.
 
 ---
 
 ## Git workflow
 
 ### Branches
-
 - `main` — version publiée, stable
-- `dev` — intégration des nouvelles skills validées
-- `skill/{nom}` — branche par skill en cours d'écriture
+- `dev` — intégration des nouvelles skills/playbooks validés
+- `skill/{nom}` ou `playbook/{nom}` — branche par contenu en cours
 - `fix/{description}` — corrections de bugs ou voix
 
 ### Commits
-
-Format :
-```
-type(scope): description courte
-
-description longue si nécessaire
-```
-
-Types : `feat`, `fix`, `docs`, `refactor`, `test`, `chore`
-
-Exemples :
+Format conventional commits :
 - `feat(skills): ajout skill b2b-lead-magnet`
+- `feat(playbooks/hubspot): ajout playbook-weekly-pipeline-review`
 - `fix(shell): correction règle anti-fausse-urgence`
-- `docs(readme): vectorisation Kōeki Agency + Sébastien Grillot`
+- `docs(readme): repositionnement HubSpot/Lemlist au centre`
 
 ### Pull Requests
-
-Toute PR doit contenir :
-1. La skill / contenu modifié
-2. Les evals à jour (avec résultats)
-3. Une note de release dans le CHANGELOG (si applicable)
+Toute PR contient : le contenu modifié + les evals à jour (si applicable) + une note de release.
 
 ---
 
 ## Workflow type d'une session avec Sébastien
 
 1. **Démarrage** : tu lis ce fichier + ARCHITECTURE.md + CONTENT_MANIFEST.md
-2. **Cadrage** : tu demandes à Sébastien sur quoi on bosse aujourd'hui (référence au manifest)
-3. **Sous-agents** : tu invoques le bon sous-agent (writer / reviewer / tester / socratic)
-4. **Production** : tu produis, tu commit dans une branche, tu fais valider
-5. **Tests** : tu lances les evals, tu rapportes
+2. **Cadrage** : tu demandes à Sébastien sur quoi on bosse (référence au manifest)
+3. **Sous-agents** : tu invoques le bon sous-agent
+4. **Production** : tu produis, tu commit en branche, tu fais valider
+5. **Tests** : tu lances les evals (si skill), tu rapportes
 6. **Itération** : tu raffines selon retours
 7. **Merge** : sur GO de Sébastien, merge dans `dev`
 
@@ -260,22 +229,24 @@ Toute PR doit contenir :
 - Tu n'inventes pas du contenu sans source ou sans validation utilisateur
 - Tu ne contournes pas le mode socratique sous prétexte de gagner du temps
 - Tu ne modifies pas le SHELL.md sans validation explicite (changement de voix = impact global)
-- Tu ne supprimes pas de skill existante sans validation
+- Tu ne supprimes pas de skill ou playbook existant sans validation
 - Tu ne push pas sur `main` directement
-- Tu ne créés pas de skill "fourre-tout" (règle one-skill-one-job)
+- Tu ne créés pas de skill ou playbook "fourre-tout" (règle one-skill-one-job, one-playbook-one-usecase)
+- Tu ne produis pas de playbook "B2B générique" — ils sont forcément HubSpot, Lemlist, ou une orchestration des deux
 - Tu ne reproduis pas en français un skill anglophone existant sans valeur ajoutée — toujours ajouter le pattern Coquille, le mode socratique, et la spécificité industrielle B2B française
 
 ---
 
 ## Référentiels externes
 
-Quand tu as besoin de t'inspirer ou de comparer :
-- Anthropic skill-creator officiel : `/mnt/skills/examples/skill-creator/SKILL.md` (si disponible localement) ou https://github.com/anthropics/skills
+- Anthropic skill-creator officiel : https://github.com/anthropics/skills
 - Tom Granot hubspot-admin-skills : https://github.com/TomGranot/hubspot-admin-skills (pour la logique audit/plan/execute)
 - Lemlist Claude Skills : https://www.lemlist.com/claude-skills (pour les playbooks B2B)
 - Doc skill authoring Anthropic : https://platform.claude.com/docs/en/agents-and-tools/agent-skills
+- Doc MCP HubSpot : https://developers.hubspot.com/docs/api/overview
+- Doc MCP Lemlist : https://help.lemlist.com/en/articles/9925378-lemlist-mcp-server
 
-**Ne copie jamais.** Inspire-toi de la méthode, jamais du contenu. Notre angle francophone + industriel + socratique + Coquille/Hub doit ressortir clairement dans chaque skill produite.
+**Ne copie jamais.** Inspire-toi de la méthode, jamais du contenu. Notre angle francophone + industriel + socratique + Coquille/Hub doit ressortir clairement dans chaque skill et playbook produit.
 
 ---
 
