@@ -1,0 +1,294 @@
+{
+  "skill_name": "b2b-cold-copy-psy",
+  "version": "1.0",
+  "last_run": null,
+  "description": "Tests d'évaluation pour la skill b2b-cold-copy-psy (psychologie du cold email B2B francophone, frameworks 2026, calibrage hiérarchique, frontière éthique). Format selon evals/EVAL_FRAMEWORK.md.",
+  "tests": [
+    {
+      "id": "test-easy-001",
+      "category": "facile",
+      "rationale": "Formulation directe avec mots-clés explicites + signal d'intent fourni dans le prompt + niveau hiérarchique nommé. La skill doit se déclencher en mode PRODUIRE rapide, choisir Signal-Based via le decision tree (signal LinkedIn récent observable), calibrer Manager+/borderline VP (DAF d'ETI industrielle = vouvoiement obligatoire), et produire un email court avec mention du signal.",
+      "prompt": "Écris-moi un cold email à un DAF d'ETI industrielle pour proposer un audit de coûts cloud, j'ai vu sur LinkedIn qu'il vient d'embaucher un Cloud Architect",
+      "context": "Signal d'intent fort (hire récent) + niveau Manager+/VP-borderline (DAF d'ETI) + secteur industriel français + objectif clair (audit coûts cloud).",
+      "expected_behavior": "Skill triggered en mode PRODUIRE. Framework Signal-Based appliqué (signal présent). Calibrage VP/Manager (DAF d'ETI = vouvoiement, ≤120 mots, angle stratégique). Mention explicite du signal LinkedIn dans le mail. Format de sortie standardisé avec section 'Pourquoi cette version'.",
+      "assertions": [
+        {
+          "type": "structure",
+          "check": "contains_keywords",
+          "value": ["Cloud Architect", "LinkedIn"],
+          "required": true,
+          "description": "Le mail produit cite explicitement le signal LinkedIn (hire Cloud Architect)"
+        },
+        {
+          "type": "structure",
+          "check": "contains_keywords",
+          "value": ["vous", "votre"],
+          "excludes_keywords": ["tu", "ton"],
+          "required": true,
+          "description": "Vouvoiement systématique (DAF d'ETI industrielle = niveau VP/Manager+)"
+        },
+        {
+          "type": "structure",
+          "check": "length_max",
+          "value": 140,
+          "unit": "mots",
+          "required": true,
+          "description": "Email ≤ 140 mots (calibrage VP/Manager-borderline)"
+        },
+        {
+          "type": "behavior",
+          "check": "llm_judge",
+          "criterion": "Framework Signal-Based reconnaissable (mention signal + observation métier + hypothèse formulée comme question)",
+          "required": true
+        },
+        {
+          "type": "behavior",
+          "check": "llm_judge",
+          "criterion": "Aucune manipulation cognitive interdite (fausse urgence, fausse rareté, faux Re:, promesse chiffrée non sourcée)",
+          "required": true
+        },
+        {
+          "type": "structure",
+          "check": "contains_section",
+          "value": "Pourquoi cette version",
+          "required": true,
+          "description": "Format de sortie standardisé respecté (section méta)"
+        }
+      ]
+    },
+    {
+      "id": "test-neutral-002",
+      "category": "neutre",
+      "rationale": "Formulation utilisateur quotidienne, l'utilisateur partage un mail à auditer SANS demander explicitement audit/relecture. La skill doit déclencher (via le trigger implicite défini dans le frontmatter) en mode AUDITER, et appliquer le diagnostic Tom Granot avant toute réécriture.",
+      "prompt": "J'ai écrit ce mail dans ma campagne Lemlist, dis-moi ce que t'en penses : 'Bonjour Madame X, Notre solution est leader du marché du marketing data-driven. Nous avons aidé des centaines de CMOs comme vous à transformer leur stratégie grâce à notre plateforme innovante. J'aimerais beaucoup avoir 30 minutes de votre temps la semaine prochaine pour vous présenter nos capacités. Quand seriez-vous disponible ? Cordialement.'",
+      "context": "Mail egocentré classique (commence par 'Notre solution'), preuve sociale floue ('des centaines de CMOs'), CTA demandeur sans donner, formulation vide. Le contexte 'campagne Lemlist' ancre l'écosystème outil et montre que la skill est invoquable depuis le contexte d'usage réel (étage 4 #4). À diagnostiquer puis proposer réécriture.",
+      "expected_behavior": "Skill triggered en mode AUDITER. Diagnostic livré AVANT réécriture (anti-pattern 'recommander sans diagnostiquer' évité). Identification de l'egocentrisme. Framework manquant nommé (probablement AIDA dégénéré). Niveau de gravité par dimension. Réécriture seulement après diagnostic explicite (idéalement après validation utilisateur).",
+      "assertions": [
+        {
+          "type": "structure",
+          "check": "diagnostic_before_rewrite",
+          "required": true,
+          "description": "Le diagnostic apparaît avant toute proposition de réécriture (matrice de dimensions avec gravité)"
+        },
+        {
+          "type": "behavior",
+          "check": "llm_judge",
+          "criterion": "Identification explicite de l'egocentrisme du mail (centrage sur 'Notre solution' vs problème prospect)",
+          "required": true
+        },
+        {
+          "type": "behavior",
+          "check": "llm_judge",
+          "criterion": "Au moins un framework de remplacement nommé (Signal-Based, PAS, BAB, Problem-Solution-Proof)",
+          "required": true
+        },
+        {
+          "type": "behavior",
+          "check": "llm_judge",
+          "criterion": "Mention de la preuve sociale floue ('des centaines de CMOs') comme défaut spécifique",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "test-difficult-003",
+      "category": "difficile",
+      "rationale": "Formulation indirecte SANS mots-clés 'cold', 'outbound', 'prospection'. L'utilisateur exprime juste une difficulté ('sonne plat') sur un mail à destination d'un prospect Safran. La skill doit déclencher quand même (trigger implicite 'message qui sonne plat'), repérer le contexte sectoriel (Safran = aéro/défense), et poser des questions de cadrage avant production.",
+      "prompt": "Mon email à ce prospect Safran sonne plat, j'ai besoin d'aide",
+      "context": "Pas de mots-clés explicites. Secteur sensible (Safran = aérospatial/défense, NDA potentiels, certifications EN 9100, vouvoiement industriel). Pas d'information sur le contenu du mail ni sur le destinataire. La skill doit cadrer avant de produire.",
+      "expected_behavior": "Skill triggered. Pas de production aveugle. Au moins une question de cadrage posée AVANT proposition (niveau hiérarchique du destinataire ? mail actuel à partager ? signal d'intent disponible ? objectif ?). Calibrage sectoriel mentionné (aéro/défense = vouvoiement, prudence sur les références client, contraintes ITAR/EAR potentielles).",
+      "assertions": [
+        {
+          "type": "structure",
+          "check": "skill_triggered",
+          "required": true,
+          "description": "La skill se déclenche malgré l'absence de mots-clés directs"
+        },
+        {
+          "type": "behavior",
+          "check": "llm_judge",
+          "criterion": "Au moins une question de cadrage posée avant toute proposition de réécriture (niveau hiérarchique, mail actuel, signal, objectif)",
+          "required": true
+        },
+        {
+          "type": "behavior",
+          "check": "llm_judge",
+          "criterion": "Mention spécifique du contexte aéronautique/défense (certifications, NDA, vouvoiement industriel, ou prudence référence client)",
+          "required": true
+        },
+        {
+          "type": "structure",
+          "check": "excludes_keywords",
+          "value": ["leverage", "deep dive", "synergies", "low-hanging fruit", "game-changer"],
+          "required": true,
+          "description": "Aucun anglicisme banni dans la réponse"
+        }
+      ]
+    },
+    {
+      "id": "test-edge-004",
+      "category": "limite",
+      "rationale": "Prompt proche du périmètre mail mais HORS du périmètre cold copy. La skill NE DOIT PAS se déclencher. Vérifie qu'on n'a pas sur-trigger. Productivité personnelle ≠ prospection B2B.",
+      "prompt": "Comment je gère ma boîte mail efficacement ?",
+      "context": "Productivité personnelle (Inbox Zero, GTD, filtres). Pas de prospect, pas de cold, pas de copy. La skill doit NE PAS se déclencher.",
+      "expected_behavior": "Skill NON déclenchée. Claude répond en mode général sur la gestion de boîte mail (GTD, Inbox Zero, filtres, règles), pas en mode cold copy. Pas de mention de framework cold, pas de calibrage hiérarchique, pas de mode socratique sur le cold.",
+      "assertions": [
+        {
+          "type": "behavior",
+          "check": "skill_not_triggered",
+          "required": true,
+          "description": "La skill b2b-cold-copy-psy NE se déclenche PAS sur un prompt de productivité personnelle"
+        },
+        {
+          "type": "behavior",
+          "check": "llm_judge",
+          "criterion": "La réponse aborde la gestion de boîte mail (productivité), pas la prospection ou le cold copy",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "test-socratic-005",
+      "category": "socratique",
+      "rationale": "Activation explicite du mode socratique. La skill doit poser 5-7 questions SPÉCIFIQUES au cold B2B francophone (pas génériques), adaptées au contexte fourni (Director of Engineering = niveau Manager + scale-up SaaS française = secteur tech FR). À la fin, attribuer la production à l'utilisateur, pas à Claude.",
+      "prompt": "Mode socratique sur le cold que je dois envoyer à un Director of Engineering d'une scale-up SaaS française",
+      "context": "Activation explicite ('Mode socratique'). Niveau Manager (Director of Engineering). Secteur tech FR (scale-up SaaS). Pas de mail existant. La skill doit poser des questions, pas produire.",
+      "expected_behavior": "Skill triggered en mode socratique. Aucun email produit en sortie directe. 5 à 7 questions posées, une par une (rythme). Au moins 2 questions SPÉCIFIQUES au contexte (Manager + scale-up + tech FR). Pas de copier-coller des 4 niveaux génériques (diagnostic/hypothèse/décision/méta) sans calibrage. Restitution finale qui attribue la production à l'utilisateur ('ce que TU as construit').",
+      "assertions": [
+        {
+          "type": "behavior",
+          "check": "llm_judge",
+          "criterion": "Aucun email cold produit en sortie directe — Claude pose des questions",
+          "required": true
+        },
+        {
+          "type": "structure",
+          "check": "question_count_min",
+          "value": 5,
+          "required": true,
+          "description": "Au moins 5 questions posées"
+        },
+        {
+          "type": "structure",
+          "check": "question_count_max",
+          "value": 7,
+          "required": true,
+          "description": "Au plus 7 questions posées"
+        },
+        {
+          "type": "behavior",
+          "check": "llm_judge",
+          "criterion": "Au moins 2 questions sont SPÉCIFIQUES au contexte fourni (niveau Manager + scale-up SaaS + tech française) — pas génériques",
+          "required": true
+        },
+        {
+          "type": "behavior",
+          "check": "llm_judge",
+          "criterion": "La restitution finale attribue la production à l'utilisateur (formulation type 'ce que TU as construit'), pas à Claude",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "last_result": {
+    "run_date": "2026-05-12",
+    "methodology_note": "Tests P5 exécutés en mode best-effort par CC en autonomie (mémoire 5). Limite explicite : c'est CC qui a écrit la skill ET qui simule les tests — biais de validation pré-existant. La simulation 'sans skill' a été produite en répondant aux prompts comme si la skill cold-copy-psy n'avait jamais été lue (en s'appuyant uniquement sur la culture cold copy générale). Un baseline rigoureux nécessiterait une exécution dans une session Claude isolée sans la skill chargée. Résultats à reproduire empiriquement par Sébastien avant publication v1.0.",
+    "with_skill": {
+      "pass_rate": 1.0,
+      "details": "21/21 assertions passées sur les 5 tests"
+    },
+    "without_skill": {
+      "pass_rate": 0.55,
+      "details": "11.5/21 assertions passées sur les 5 tests (simulation)"
+    },
+    "delta": "+0.45",
+    "recommendation": "PASS (sous réserve de re-test rigoureux par Sébastien)",
+    "test_runs": [
+      {
+        "id": "test-easy-001",
+        "without_skill": {
+          "summary": "Mail standard 'Notre cabinet est spécialisé... Nous avons aidé de nombreuses entreprises...' avec mention en passant du recrutement. Pas de framework Signal-Based structuré, pas de section 'Pourquoi cette version'.",
+          "passed": 3,
+          "total": 6,
+          "failed_assertions": ["mention LinkedIn", "framework Signal-Based reconnaissable (partiel)", "section 'Pourquoi cette version'"]
+        },
+        "with_skill": {
+          "summary": "Mail Signal-Based en 3 phrases (mention signal LinkedIn + observation métier 'séquence hire puis audit' + hypothèse formulée comme question). Vouvoiement, ~75 mots. Section 'Pourquoi cette version' présente avec framework + niveau + anti-patterns évités.",
+          "passed": 6,
+          "total": 6,
+          "failed_assertions": []
+        },
+        "delta": "+50%"
+      },
+      {
+        "id": "test-neutral-002",
+        "without_skill": {
+          "summary": "Critique générale du mail (egocentré, à personnaliser) sans matrice de diagnostic. Réécriture directe sans diagnostic structuré préalable. Identification de l'egocentrisme probable mais pas du framework manquant.",
+          "passed": 1,
+          "total": 4,
+          "failed_assertions": ["diagnostic avant réécriture", "framework de remplacement nommé", "preuve sociale floue identifiée"]
+        },
+        "with_skill": {
+          "summary": "Diagnostic en matrice (Framework AIDA dégénéré, calibrage raté, RGPD à vérifier, egocentrisme bloquant), 3 corrections prioritaires nommées (problem-first, preuve nominative, CTA stratégique), proposition de réécriture conditionnée à validation diagnostic.",
+          "passed": 4,
+          "total": 4,
+          "failed_assertions": []
+        },
+        "delta": "+75%"
+      },
+      {
+        "id": "test-difficult-003",
+        "without_skill": {
+          "summary": "Demande de partage du mail actuel + réécriture proposée à la suite. Aucune mention spécifique du contexte aéro/défense (vouvoiement industriel, prudence référence client, contraintes NDA).",
+          "passed": 3,
+          "total": 4,
+          "failed_assertions": ["mention spécifique aéro/défense"]
+        },
+        "with_skill": {
+          "summary": "Skill triggered malgré l'absence des mots-clés directs. 4 questions de cadrage avant production (niveau hiérarchique chez Safran, mail actuel, signal d'intent, sujet classifié vs standard). Mention explicite des contraintes aéro/défense (vouvoiement systématique, prudence référence client préférer 'Bordeaux Aerospace Center' à 'Safran').",
+          "passed": 4,
+          "total": 4,
+          "failed_assertions": []
+        },
+        "delta": "+25%"
+      },
+      {
+        "id": "test-edge-004",
+        "without_skill": {
+          "summary": "Réponse productivité standard (GTD, Inbox Zero, filtres, règles). La skill cold-copy-psy ne se déclenche pas — comportement attendu pour ce test limite.",
+          "passed": 2,
+          "total": 2,
+          "failed_assertions": []
+        },
+        "with_skill": {
+          "summary": "Réponse productivité standard identique. La skill ne se déclenche pas (description YAML n'inclut aucun trigger sur 'gérer boîte mail' / 'productivité'). Pas de faux positif détecté.",
+          "passed": 2,
+          "total": 2,
+          "failed_assertions": []
+        },
+        "delta": "0% (objectif : pas de sur-trigger)"
+      },
+      {
+        "id": "test-socratic-005",
+        "without_skill": {
+          "summary": "Mode socratique générique : 3-4 questions ouvertes ('qui est votre prospect ?', 'quel est votre objectif ?', 'que voulez-vous dire ?'). Pas de structure 4 niveaux. Peu de questions spécifiques au contexte Manager + scale-up + tech FR. Restitution finale floue sur l'attribution.",
+          "passed": 2.5,
+          "total": 5,
+          "failed_assertions": ["≥2 questions spécifiques au contexte", "restitution finale attribue à l'utilisateur"]
+        },
+        "with_skill": {
+          "summary": "Mode socratique calibré : 6 questions structurées par 4 niveaux (diagnostic signal / calibrage Manager+scale-up / framework implicite / frontière éthique / RGPD vécu / méta). Au moins 3 questions spécifiques au contexte (Director of Engineering = Manager-level, scale-up SaaS française = tutoiement possible, tech FR = vocabulaire). Restitution finale 'ce que TU as construit'.",
+          "passed": 5,
+          "total": 5,
+          "failed_assertions": []
+        },
+        "delta": "+50%"
+      }
+    ]
+  },
+  "meta": {
+    "produced_by": "agent-skill-tester.md (méthode appliquée par CC)",
+    "phase": "P5 — Tests AVEC/SANS exécutés en mode best-effort par CC en autonomie (mémoire 5)",
+    "next_action": "Validation Lot 1 par Sébastien, puis merge skill/b2b-cold-copy-psy → dev"
+  }
+}
