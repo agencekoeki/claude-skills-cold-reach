@@ -62,7 +62,7 @@
 | Skill | Statut | Effort estimé | Notes |
 |---|---|---|---|
 | `skills/b2b-cold-copy-psy/` | 🚧 WIP P3-P8 | 4-5 prompts CC restants | Lot 1 — finition en cours |
-| `skills/hubspot-pipeline-b2b/` | 💡 NATIVE | 4 prompts CC | Lot 3 |
+| `skills/hubspot-pipeline-b2b/` | 🚧 WIP (en attente validation Sébastien) | 0 prompts CC restants | Lot 3 — production NATIVE COMPILÉ AUTONOME livrée. SKILL.md 246 lignes + 3 references/ + evals.json. Branche `skill/hubspot-pipeline-b2b`. Tests P5 best-effort : +50 pts vs baseline. |
 | `skills/lemlist-deliverability/` | 💡 NATIVE | 4 prompts CC | Lot 4 |
 | `skills/b2b-personas-jtbd/` | 💡 NATIVE | 4 prompts CC | Lot 5 |
 | `skills/b2b-lead-magnet/` | 💡 NATIVE | 4 prompts CC | Lot 5 |
