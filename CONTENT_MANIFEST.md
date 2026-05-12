@@ -61,7 +61,7 @@
 
 | Skill | Statut | Effort estimé | Notes |
 |---|---|---|---|
-| `skills/b2b-cold-copy-psy/` | 🚧 WIP (en attente validation Sébastien) | 0 prompts CC restants | Lot 1 — production complète livrée (commit `1f20b60`). 13 retouches appliquées. Tests P5 best-effort PASS (+45 pts vs baseline). En attente review + merge skill/b2b-cold-copy-psy → dev. |
+| `skills/b2b-cold-copy-psy/` | ✅ DONE | 0 | Lot 1 — validé par Sébastien et mergé sur `dev`. 13 retouches appliquées. Tests P5 best-effort PASS (+45 pts vs baseline). Backlog v1.1 : reformulation Q4 decision tree (cf. `ISSUES.md`). |
 | `skills/hubspot-pipeline-b2b/` | 💡 NATIVE | 4 prompts CC | Lot 3 |
 | `skills/lemlist-deliverability/` | 💡 NATIVE | 4 prompts CC | Lot 4 |
 | `skills/b2b-personas-jtbd/` | 💡 NATIVE | 4 prompts CC | Lot 5 |
