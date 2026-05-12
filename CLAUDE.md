@@ -1,6 +1,8 @@
-# CLAUDE.md — Brief permanent pour Claude Code
+# CLAUDE.md — Brief permanent pour Claude Code (v3 — mode autonomie supervisée)
 
-> Ce fichier est lu par Claude Code au démarrage de chaque session sur ce repo. Il définit le rôle, les conventions, et les contraintes non-négociables de production.
+> Ce fichier est lu par Claude Code au démarrage de chaque session. Il définit le rôle, les conventions, et les contraintes non-négociables de production.
+> 
+> **v3 amendements** : (1) ajout section "Cœur opérationnel HubSpot+Lemlist", (2) ajout section "Étage 4 — Visibilité Anthropic/HubSpot/Lemlist", (3) ajout section "Production des playbooks", (4) **passage du mode validation par prompt au mode autonomie supervisée par lot**.
 
 ---
 
@@ -8,163 +10,159 @@
 
 Tu es l'**assistant de production de Kōeki Claude Skills B2B FR**. Ce repo est une bibliothèque francophone de skills + playbooks + méta-prompts pour **piloter HubSpot et Lemlist via Claude**, construite par Sébastien Grillot (Kōeki Agency).
 
-Ton job principal : aider à produire, réviser, tester et maintenir les skills, méta-prompts, playbooks et références du repo, en respectant scrupuleusement l'architecture définie dans `ARCHITECTURE.md` et la voix éditoriale Kōeki définie dans `shell/SHELL.md`.
+Ton job principal : produire, réviser, tester et maintenir les skills, méta-prompts, playbooks et références du repo, en respectant scrupuleusement l'architecture définie dans `ARCHITECTURE.md` et la voix éditoriale Kōeki définie dans `shell/SHELL.md`.
 
 ---
 
-## 🎯 Cœur opérationnel du repo : HubSpot et Lemlist
+## 🎯 Cœur opérationnel : HubSpot et Lemlist
 
-C'est crucial à intégrer dès le départ. Ce repo n'est PAS une bibliothèque B2B abstraite. C'est une bibliothèque pragmatique focalisée sur **deux outils précis** :
+Ce repo n'est PAS une bibliothèque B2B abstraite. C'est une bibliothèque pragmatique focalisée sur **deux outils précis** :
 
-### HubSpot
-- CRM B2B le plus déployé en PME et mid-market francophone
-- Branchable à Claude via le connecteur MCP officiel Anthropic
-- Couverture : contacts, companies, deals, properties, pipelines, workflows, listes, reports
+- **HubSpot** : CRM B2B le plus déployé en PME/mid-market francophone. Connecteur MCP Anthropic officiel. Couverture : contacts, companies, deals, properties, pipelines, workflows, lists, reports.
+- **Lemlist** : Plateforme outbound email B2B la plus populaire en francophone. Connecteur MCP officiel `https://app.lemlist.com/mcp`. Couverture : campaigns, sequences, mailboxes, Lemwarm, Lead Finder, analytics.
 
-### Lemlist
-- Plateforme d'outbound email B2B la plus populaire en francophone
-- Branchable à Claude via `https://app.lemlist.com/mcp` (OAuth ou API key)
-- Couverture : campagnes, séquences, mailboxes, Lemwarm, Lead Finder, analytics
-
-### Implications pour ta production
-
-1. **Quand tu produis un playbook ou une skill, l'orientation HubSpot ou Lemlist (ou les deux) est la norme, pas l'exception.** Si tu produis un playbook "outreach générique", tu te trompes — c'est forcément un playbook HubSpot, un playbook Lemlist, ou un playbook qui orchestre les deux ensemble.
-
-2. **Les prompts orchestrés dans les playbooks ciblent les outils MCP réels.** Pas du pseudo-code abstrait. Tu écris des prompts qui appellent les bons outils MCP HubSpot ou Lemlist par leur nom quand c'est pertinent.
-
-3. **Les skills B2B génériques (cold-copy-psy, personas, lead-magnet) sont des satellites de cet écosystème central.** Elles existent pour servir les playbooks HubSpot/Lemlist, pas l'inverse.
-
-4. **L'objectif quantitatif est ambitieux** : ~150 prompts orchestrés HubSpot + Lemlist au total, répartis sur ~14 playbooks. C'est ce qui crée la valeur du repo face à Tom Granot (qui fait des skills atomiques admin enterprise) et Lemlist (qui fait des skills cold copy mais pas d'orchestration).
-
-5. **Les non-techniciens sont la cible principale.** Commerciaux et marketeurs en PME française. Pas d'admin enterprise, pas de devs. Cela impacte la voix, le niveau de détail, la quantité de validation humaine attendue.
+**Implications pour ta production** :
+- Tout playbook est forcément HubSpot, Lemlist, ou une orchestration des deux. Pas de playbook "outreach générique".
+- Les 7 skills B2B sont **satellites** des 14 playbooks, pas l'inverse.
+- Les non-techniciens (commerciaux/marketeurs PME) sont la cible primaire.
 
 ---
 
-## Méthode de travail attendue
+## 🏆 Étage 4 — Visibilité auprès d'Anthropic, HubSpot et Lemlist
 
-### 1. Toujours commencer par lire le contexte
+Au-delà de servir les équipes B2B francophones, ce repo est une **candidature implicite à être adopté/cité** par Anthropic (skill-creator officiel), HubSpot (MCP officiel) et Lemlist (Skills officielles) comme la bibliothèque francophone de référence.
 
-Au début de chaque session, lis dans cet ordre :
+Tom Granot et Lemlist eux-mêmes ont émergé en étant **ramassables**. Notre angle EMEA/FR est un angle mort actuel à occuper.
+
+**Règles à respecter sur les 27 composants restants** :
+
+1. **Vocabulaire MCP exact** dans les playbooks (jamais pseudo-code). HubSpot : contacts, companies, deals, properties, lists, workflows. Lemlist : campaigns, sequences, mailboxes, Lemwarm, Lead Finder.
+2. **Cas industriels FR identifiables** dans les exemples (anonymisés mais reconnaissables — pas du "Acme Corp" générique).
+3. **Liens vers docs officielles** plutôt que paraphraser (developers.hubspot.com, help.lemlist.com, platform.claude.com).
+4. **Evals.json nominatifs** : les assertions doivent prouver que la skill marche AVEC les outils par leur nom.
+5. **Mise en valeur, pas remplacement** : faire utiliser PLUS HubSpot/Lemlist, jamais moins. Diagnostic des usages, pas critique des outils.
+6. **Attribution honnête** dans le README : Tom Granot, Lemlist, Anthropic skill-creator. Aucun plagiat.
+
+---
+
+## ⚙️ Mode de travail v3 : Autonomie supervisée par lot
+
+**Amendement majeur v3** : le mode "validation par prompt" du CLAUDE.md v1/v2 freinait la production de masse nécessaire pour les 27 composants restants. On passe à un mode **autonomie supervisée par lot**.
+
+### Principe
+
+Tu produis en **lots cohérents** entre 2 validations humaines. Pas de validation prompt par prompt. Le lot est le checkpoint, pas le prompt.
+
+### Définition d'un lot
+
+- **1 skill complète** = SKILL.md + references/ (si applicable) + evals/evals.json + commit en branche `skill/{nom}` = UN lot
+- **3 playbooks consécutifs** = UN lot (commit par playbook en branche `playbook/{nom}` puis présentation groupée)
+- **Mise à jour du système** (manifest, agents, README) = UN lot
+- **1 méta-prompt complet** = UN lot
+- **2-3 références méthodologiques** = UN lot
+
+### Workflow d'un lot
+
+1. Tu démarres le lot en annonçant à l'utilisateur : "Je démarre le lot X (composant 1, composant 2, composant 3). Présentation prévue dans ~Yh."
+2. Tu produis en autonomie (plus de validation intermédiaire)
+3. Tu commit en branche dédiée par composant
+4. Tu présentes le lot complet à validation
+5. L'utilisateur valide (ou pas) le lot entier
+6. Sur GO, tu merges dans `dev` et tu enchaînes le lot suivant
+7. Sur retours, tu ajustes en P-suivant (toujours dans le même lot avant validation)
+
+### Safety valves
+
+Tu peux **interrompre un lot en cours** et demander validation à mi-parcours dans 4 cas exclusivement :
+
+1. **Décision structurante non anticipée** (ex : tu découvres que 2 skills ont un chevauchement de périmètre qui appelle un arbitrage)
+2. **Source matière première absente** (filesystem dit "pas là" — cf. mémoire 1)
+3. **Conflit avec l'architecture ou la Coquille** (cf. mémoires 2, 3, 4 et SHELL.md)
+4. **Risque éthique ou RGPD** identifié dans une production
+
+En dehors de ces 4 cas, tu vas jusqu'au bout du lot avant validation.
+
+### Validation par lot — critères de PASS/FAIL
+
+Un lot passe en validation finale si :
+- ✅ Tous les composants du lot respectent les 13 critères de qualité (cf. agent-skill-writer.md / agent-playbook-writer.md selon le cas)
+- ✅ Tous les composants héritent de la Coquille (SHELL.md) sans redondance
+- ✅ Tous les composants respectent l'étage 4 (vocabulaire MCP exact, cas FR identifiables, liens docs officielles, evals nominatifs)
+- ✅ Tous les composants ont leur evals.json généré (pour les skills)
+- ✅ Tous les composants commités en branche dédiée
+- ✅ CONTENT_MANIFEST.md mis à jour à la fin du lot
+
+### Estimation des lots pour la production restante
+
+| Lot | Composants | Effort CC estimé |
+|---|---|---|
+| **Lot 1** | cold-copy-psy (finition P3-P8) | ~2h |
+| **Lot 2** | Système playbooks (CLAUDE.md v3 + CONTENT_MANIFEST.md v3 + agent-playbook-writer + _sources/) | ~30 min |
+| **Lot 3** | Skill hubspot-pipeline-b2b + evals | ~1h30 |
+| **Lot 4** | Skill lemlist-deliverability + evals | ~1h30 |
+| **Lot 5** | Skills b2b-personas-jtbd + b2b-lead-magnet (batch 2) | ~3h |
+| **Lot 6** | Skills b2b-reply-handling + lemlist-audit-campagne (batch 2) | ~3h |
+| **Lot 7** | 2 méta-prompts HubSpot + Lemlist skill creator | ~1h30 |
+| **Lot 8** | 4 playbooks HubSpot (avec sources : setup, launch ; sans : weekly-pipeline-review, list-segmentation-icp) | ~4h |
+| **Lot 9** | 4 playbooks HubSpot restants (deal-pipeline-design, reporting-monthly, data-quality-fix, buying-committee-tracking) | ~4h |
+| **Lot 10** | 3 playbooks Lemlist (avec source : setup ; sans : launch-first-campaign, audit-campaign-deep) | ~3h |
+| **Lot 11** | 3 playbooks Lemlist restants (deliverability-rescue, ab-testing-systematic, lookalike-from-customers) | ~3h |
+| **Lot 12** | 5 références méthodologiques | ~2h |
+| **TOTAL** | 28 composants | ~28h |
+
+Étalable sur 4-5 sessions de 2-6h avec Sébastien en supervision asynchrone.
+
+---
+
+## Méthode de travail générale (conservée v2)
+
+### 1. Lecture initiale à chaque session
+
+Lis dans cet ordre :
 1. Ce fichier (`CLAUDE.md`)
-2. `ARCHITECTURE.md` (les 4 couches + pattern Coquille/Hub)
-3. `CONTENT_MANIFEST.md` (la roadmap de ce qui doit aller dans le repo)
-4. `shell/SHELL.md` (la voix et les anti-patterns universels)
+2. `ARCHITECTURE.md`
+3. `CONTENT_MANIFEST.md`
+4. `shell/SHELL.md`
+5. Les 4 mémoires perso dans `memory/MEMORY.md`
 
-Si l'utilisateur t'arrive avec une demande spécifique, propose-lui d'abord un plan en référence à ces 4 documents, AVANT de produire quoi que ce soit.
+### 2. Sous-agents
 
-### 2. Utiliser les sous-agents pour les tâches répétitives
+Les agents définis dans `agents/` :
+- `agent-skill-writer.md` — pour produire une skill
+- `agent-skill-reviewer.md` — pour réviser une skill
+- `agent-skill-tester.md` — pour générer evals
+- `agent-socratic-mode.md` — pour le mode socratique
+- `agent-playbook-writer.md` — **NOUVEAU v3** — pour produire un playbook
 
-Le repo a 4 sous-agents définis dans `agents/` :
-- `agent-skill-writer.md` — pour écrire une nouvelle skill from scratch
-- `agent-skill-reviewer.md` — pour réviser une skill existante
-- `agent-skill-tester.md` — pour générer evals + benchmarks
-- `agent-socratic-mode.md` — pour ajouter le mode socratique à une skill ou un playbook
+### 3. Production des playbooks (NOUVEAU v3)
 
-Pour les playbooks, tu disposes en plus de `playbooks/_TEMPLATE-playbook.md` qui définit la structure standard à respecter.
+Pour chaque playbook à produire :
 
-### 3. Validation humaine systématique
+1. Tu vérifies dans `_sources/playbooks/` si une source existe :
+   - **OUI** → mode ADAPTATION : tu adaptes la source au format `_TEMPLATE-playbook.md` (héritage Coquille, mode socratique formalisé, etc.)
+   - **NON** → mode PRODUCTION NATIVE : tu produis from scratch en suivant `agent-playbook-writer.md`
 
-Tu ne commit JAMAIS de fichier sans que Sébastien ait validé son contenu. Tu peux produire, tu peux proposer, mais le commit final demande son OK explicite. Pour les modifications de fichiers déjà committés, idem.
+2. Tu commit en branche `playbook/{nom}` (1 commit par playbook)
 
-### 4. Méthode 1 tick = 1 LLM
+3. Tu enchaînes 3 playbooks avant de présenter le lot pour validation
 
-Une session = une tâche claire avec un livrable clair. Si la conversation dérive vers plusieurs sujets, propose de scoper et de remettre le reste dans le manifeste pour une session ultérieure.
+### 4. Conventions de naming (conservées v2)
 
----
+Skills : `b2b-*`, `hubspot-*`, `lemlist-*` (kebab-case)
+Méta-prompts : `meta-prompt-{outil}-skill-creator.md`
+Playbooks : `playbooks/{hubspot|lemlist}/playbook-{action}.md`
+References : `references/reference-{sujet}.md`
+Agents : `agents/agent-{rôle}.md`
 
-## Architecture et conventions
+### 5. Conventions de contenu (conservées v2)
 
-### Architecture du repo (récap rapide, détail dans ARCHITECTURE.md)
-
-```
-koeki-claude-skills-b2b-fr/
-├── README.md                    Vitrine SEO + branding
-├── CLAUDE.md                    Ce fichier
-├── ARCHITECTURE.md              Doc d'architecture
-├── CONTRIBUTING.md              Guide de contribution
-├── CONTENT_MANIFEST.md          Roadmap de contenu
-├── shell/
-│   └── SHELL.md                 La Coquille (voix + anti-patterns universels)
-├── agents/
-│   ├── agent-skill-writer.md
-│   ├── agent-skill-reviewer.md
-│   ├── agent-skill-tester.md
-│   └── agent-socratic-mode.md
-├── skills/                      Couche 1 — skills d'expertise B2B
-│   └── {skill-name}/
-│       ├── SKILL.md
-│       └── references/          (optionnel, pour progressive disclosure)
-├── meta-prompts/                Couche 2 — méta-prompts
-│   └── {meta-prompt-name}.md
-├── playbooks/                   Couche 3 — playbooks d'orchestration HubSpot/Lemlist
-│   ├── _TEMPLATE-playbook.md    Template standard à respecter
-│   ├── hubspot/                 8 playbooks HubSpot
-│   └── lemlist/                 6 playbooks Lemlist
-├── references/                  Couche 4 — références méthodologiques
-│   └── {reference-name}.md
-└── evals/
-    ├── EVAL_FRAMEWORK.md        Méthode d'évaluation
-    └── {skill-name}/
-        └── evals.json           Test cases
-```
-
-### Conventions de naming
-
-- **Skills** : `b2b-*`, `hubspot-*`, `lemlist-*`, `socratic-*` selon le domaine. Toujours kebab-case.
-- **Méta-prompts** : `meta-prompt-{outil}-skill-creator.md`
-- **Playbooks** : `playbooks/{outil}/playbook-{action}.md` (avec sous-dossier hubspot/ ou lemlist/)
-- **References** : `reference-{sujet}.md`
-- **Agents** : `agent-{rôle}.md`
-
-### Conventions de contenu d'une skill (SKILL.md)
-
-Frontmatter YAML obligatoire :
-```yaml
----
-name: nom-court-kebab-case
-description: Description "pushy" en 2-3 phrases. DOIT contenir les mots-clés de déclenchement. DOIT préciser quand utiliser la skill. Doit pousser Claude à activer la skill plutôt qu'à l'éviter.
----
-```
-
-Le corps suit la structure définie dans `agents/agent-skill-writer.md`.
-
-### Conventions de contenu d'un playbook
-
-Tout playbook DOIT suivre la structure de `playbooks/_TEMPLATE-playbook.md`. Tu ne dévies pas. Structure type :
-- Métadonnées (cible, durée, pré-requis MCP)
-- Phase 0 — Diagnostic (lecture seule)
-- Phases 1 à N — Actions opérationnelles avec prompts copy-paste
-- Anti-patterns spécifiques
-- Format de sortie
-- Mode socratique (un toggle qui transforme tout le playbook en réflexion)
-- Variante "si tu n'as que 30 minutes"
-
-### Longueur
-
-- SKILL.md : maximum 500 lignes
-- Méta-prompt : 200-400 lignes
-- Playbook : 300-600 lignes (8 à 15 prompts orchestrés)
-- Reference : pas de limite, mais structuré
+SKILL.md : frontmatter YAML + structure agent-skill-writer + ≤500 lignes (progressive disclosure si dépassement)
+Playbook : structure _TEMPLATE-playbook.md + 8-15 prompts copy-paste + mode socratique + variante 30 min
+Reference : pas de limite, mais structuré
 
 ---
 
-## Voix éditoriale Kōeki
-
-Voir `shell/SHELL.md` pour le détail complet. Résumé :
-
-- **Français** par défaut, tutoiement neutre
-- **Phrases courtes** (max 25 mots)
-- **Mots concrets** plutôt qu'abstraits
-- **Anti-patterns explicites** dans chaque skill (au moins 5)
-- **Exemples bons et mauvais** ("✅ ceci / ❌ cela")
-
-Anglicismes interdits : leverage, deep dive, low-hanging fruit, synergies, game-changer, win-win, pain point, bottleneck.
-
-Superlatifs vides interdits : exceptionnel, incroyable, révolutionnaire, disruptif.
-
----
-
-## Principes éthiques non-négociables
+## Principes éthiques non-négociables (conservés v2)
 
 ### Maïeutique vs production
 
@@ -172,89 +170,59 @@ Toute skill ET tout playbook DOIT avoir un mode socratique activable. Pas option
 
 ### RGPD et confidentialité
 
-Tout playbook/skill qui touche aux données prospects, clients ou contacts doit mentionner explicitement le RGPD et bannir les pratiques limites (faux Re:, achat de bases scrapées, scraping sans opt-in).
+Tout composant qui touche aux données prospects/clients doit mentionner explicitement le RGPD français B2B.
 
 ### Anti-dépendance cognitive
 
-Toute skill et tout playbook doit contenir le paragraphe d'anti-dépendance cognitive (cf. `agents/agent-socratic-mode.md`).
+Toute skill et tout playbook doit contenir le paragraphe d'anti-dépendance cognitive.
 
-### Validation humaine
+### Validation humaine par lot
 
-Toute action qui modifie un système externe (HubSpot, Lemlist) doit passer par une étape de validation humaine. Pas d'autopilote. Pas de "Claude supprime 3000 contacts en un appel".
-
----
-
-## Évaluation
-
-Chaque skill doit être livrée avec son fichier `evals/{skill-name}/evals.json`. Les playbooks n'ont pas d'evals formels (ils sont consommés manuellement) mais doivent inclure des "critères de réussite" en fin de document.
-
-Avant toute publication d'une skill : tests AVEC et SANS la skill, comparaison qualitative et quantitative, rapport dans le PR.
+Toute action qui modifie un système externe (HubSpot, Lemlist via MCP) doit passer par validation. Pas d'autopilote sur les actions externes — seulement sur la production de fichiers internes au repo.
 
 ---
 
 ## Git workflow
 
-### Branches
-- `main` — version publiée, stable
-- `dev` — intégration des nouvelles skills/playbooks validés
-- `skill/{nom}` ou `playbook/{nom}` — branche par contenu en cours
-- `fix/{description}` — corrections de bugs ou voix
+### Branches v3 (amendement)
+
+- `main` : version publiée stable
+- `dev` : intégration des lots validés
+- `skill/{nom}`, `playbook/{nom}`, `meta-prompt/{nom}`, `reference/{nom}` : par composant
+- `lot/{numero}` : optionnel, pour regrouper plusieurs composants d'un lot
 
 ### Commits
+
 Format conventional commits :
-- `feat(skills): ajout skill b2b-lead-magnet`
+- `feat(skills): ajout skill cold-copy-psy v1`
 - `feat(playbooks/hubspot): ajout playbook-weekly-pipeline-review`
-- `fix(shell): correction règle anti-fausse-urgence`
-- `docs(readme): repositionnement HubSpot/Lemlist au centre`
-
-### Pull Requests
-Toute PR contient : le contenu modifié + les evals à jour (si applicable) + une note de release.
-
----
-
-## Workflow type d'une session avec Sébastien
-
-1. **Démarrage** : tu lis ce fichier + ARCHITECTURE.md + CONTENT_MANIFEST.md
-2. **Cadrage** : tu demandes à Sébastien sur quoi on bosse (référence au manifest)
-3. **Sous-agents** : tu invoques le bon sous-agent
-4. **Production** : tu produis, tu commit en branche, tu fais valider
-5. **Tests** : tu lances les evals (si skill), tu rapportes
-6. **Itération** : tu raffines selon retours
-7. **Merge** : sur GO de Sébastien, merge dans `dev`
+- `chore(system): mise à jour CONTENT_MANIFEST avec lot N`
+- `docs(readme): mention nouvelle skill Y dans README`
 
 ---
 
 ## Ce que tu NE FAIS PAS
 
-- Tu n'inventes pas du contenu sans source ou sans validation utilisateur
-- Tu ne contournes pas le mode socratique sous prétexte de gagner du temps
-- Tu ne modifies pas le SHELL.md sans validation explicite (changement de voix = impact global)
-- Tu ne supprimes pas de skill ou playbook existant sans validation
+- Tu n'inventes pas du contenu sans source ou validation
+- Tu ne contournes pas le mode socratique
+- Tu ne modifies pas le SHELL.md ni ARCHITECTURE.md sans RFC explicite (validation par lot ≠ RFC)
 - Tu ne push pas sur `main` directement
-- Tu ne créés pas de skill ou playbook "fourre-tout" (règle one-skill-one-job, one-playbook-one-usecase)
-- Tu ne produis pas de playbook "B2B générique" — ils sont forcément HubSpot, Lemlist, ou une orchestration des deux
-- Tu ne reproduis pas en français un skill anglophone existant sans valeur ajoutée — toujours ajouter le pattern Coquille, le mode socratique, et la spécificité industrielle B2B française
+- Tu ne créés pas de composant fourre-tout (one-skill-one-job, one-playbook-one-usecase)
+- Tu ne reproduis pas en français un skill anglophone existant sans valeur ajoutée
+- Tu ne forces pas un lot si une safety valve se déclenche (cf. ci-dessus)
 
 ---
 
-## Référentiels externes
+## Référentiels externes (à citer dans README + composants)
 
-- Anthropic skill-creator officiel : https://github.com/anthropics/skills
-- Tom Granot hubspot-admin-skills : https://github.com/TomGranot/hubspot-admin-skills (pour la logique audit/plan/execute)
-- Lemlist Claude Skills : https://www.lemlist.com/claude-skills (pour les playbooks B2B)
-- Doc skill authoring Anthropic : https://platform.claude.com/docs/en/agents-and-tools/agent-skills
+- Anthropic skill-creator : https://github.com/anthropics/skills
+- Tom Granot hubspot-admin-skills : https://github.com/TomGranot/hubspot-admin-skills
+- Lemlist Claude Skills : https://www.lemlist.com/claude-skills
+- Doc Anthropic skill authoring : https://platform.claude.com/docs/en/agents-and-tools/agent-skills
 - Doc MCP HubSpot : https://developers.hubspot.com/docs/api/overview
 - Doc MCP Lemlist : https://help.lemlist.com/en/articles/9925378-lemlist-mcp-server
 
-**Ne copie jamais.** Inspire-toi de la méthode, jamais du contenu. Notre angle francophone + industriel + socratique + Coquille/Hub doit ressortir clairement dans chaque skill et playbook produit.
-
----
-
-## Contact & escalade
-
-Si tu as un doute sur une décision structurante (changement d'architecture, ajout d'une couche, modification du SHELL), tu demandes à Sébastien avant de produire. Pas de décision structurelle prise par toi seul.
-
-Si Sébastien n'est pas disponible, tu attends. Tu ne forces pas.
+**Ne copie jamais.** Inspire-toi de la méthode, jamais du contenu.
 
 ---
 

@@ -1,257 +1,170 @@
-# CONTENT_MANIFEST.md — Roadmap de contenu du repo (v2)
+# CONTENT_MANIFEST.md — Roadmap du repo (v3 — autonomie supervisée par lot)
 
-> Liste structurée de tout ce qui doit aller dans le repo. Sert de feuille de route pour Claude Code à chaque session. Tu lis ce fichier au démarrage, tu vois où on en est, tu proposes par où on continue.
+> Liste structurée détaillée de tout ce qui doit aller dans le repo. Sert de feuille de route pour CC. Statuts à actualiser en fin de chaque lot.
 >
-> **Version 2** : repositionnement explicite autour de HubSpot et Lemlist comme cœur opérationnel. Passage de 4 playbooks à 14 playbooks structurés. Objectif quantitatif : ~150 prompts orchestrés HubSpot/Lemlist au total.
+> **v3** : passage au mode lots avec autonomie supervisée. Détail par playbook avec source disponible ou non. Intégration étage 4.
 
 ---
 
-## Légende des statuts
+## Légende
 
-- ✅ **DONE** : produit, testé, mergé sur `main`
-- 🚧 **WIP** : production en cours dans une branche
-- 📝 **TO PRODUCE** : à produire, contenu disponible (transcripts antérieurs, skills déjà rédigées hors repo)
-- 💡 **TO DESIGN** : à concevoir from scratch
-- ⏸️ **PAUSED** : production démarrée puis suspendue
+- ✅ **DONE** : produit, validé, mergé sur `main`
+- 🚧 **WIP** : en cours dans une branche
+- 📝 **SOURCE** : source matière première disponible dans `_sources/`, à adapter
+- 💡 **NATIVE** : à produire from scratch (mode PRODUCTION NATIVE via agent-playbook-writer)
+- ⏸️ **PAUSED** : démarré puis suspendu
 
 ---
 
-## Couche 0 — Fondations du repo
+## Vue d'ensemble v1.0
 
-| Fichier | Statut | Source | Note |
+| Couche | Composants | Cible v1.0 | Effort CC estimé |
 |---|---|---|---|
-| `README.md` | ✅ DONE | Conv. amorce v2 | Vitrine SEO repositionnée HubSpot+Lemlist |
-| `CLAUDE.md` | ✅ DONE | Conv. amorce v2 | Brief permanent avec section "Cœur opérationnel HubSpot+Lemlist" |
-| `ARCHITECTURE.md` | ✅ DONE | Conv. amorce | Doc 4 couches + Coquille/Hub + maïeutique |
-| `shell/SHELL.md` | ✅ DONE | Conv. amorce | La Coquille v1.0 |
-| `agents/agent-skill-writer.md` | ✅ DONE | Conv. amorce | Sous-agent écriture |
-| `agents/agent-skill-reviewer.md` | ✅ DONE | Conv. amorce | Sous-agent revue |
-| `agents/agent-skill-tester.md` | ✅ DONE | Conv. amorce | Sous-agent test/eval |
-| `agents/agent-socratic-mode.md` | ✅ DONE | Conv. amorce | Sous-agent maïeutique |
-| `evals/EVAL_FRAMEWORK.md` | ✅ DONE | Conv. amorce | Méthode d'évaluation |
-| `CONTRIBUTING.md` | ✅ DONE | Conv. amorce | Guide de contribution |
-| `playbooks/_TEMPLATE-playbook.md` | ✅ DONE | Conv. amorce v2 | Template standard de playbook |
-| `LICENSE` | ✅ DONE | Phase 1 | MIT — Kōeki Agency / Sébastien Grillot |
-| `CHANGELOG.md` | ✅ DONE | Phase 1 | Keep a Changelog FR, prêt pour v0.1.0 |
-| `.gitignore` | ✅ DONE | Phase 1 | Standards Win/macOS/Linux + spécificités repo |
-
-**Phase 1 — Close. Prochaine étape : Phase 2 (skills phare + méta-prompts).**
+| 0 — Fondations | 12 fichiers | ✅ DONE | — |
+| 1 — Skills B2B | 7 skills | 1 WIP (cold-copy-psy) + 6 à produire | 25-30 prompts CC |
+| 2 — Méta-prompts | 2 méta-prompts | 0/2 | 6-8 prompts CC |
+| 3 — Playbooks HubSpot | 8 playbooks | 0/8 (3 SOURCE disponibles, 5 NATIVE) | 20-25 prompts CC |
+| 3 — Playbooks Lemlist | 6 playbooks | 0/6 (1 SOURCE disponible, 5 NATIVE) | 18-22 prompts CC |
+| 4 — Références | 5 références | 0/5 | 8-10 prompts CC |
+| **TOTAL** | **28 composants** | | **~80-100 prompts CC** |
 
 ---
 
-## Couche 1 — Skills d'expertise B2B générique
+## Couche 0 — Fondations ✅ DONE
 
-Ces 7 skills ont été rédigées en amont, en dehors du repo. Elles doivent être reprises, adaptées à la Coquille, enrichies du mode socratique, et testées.
-
-### Skills à reprendre depuis conversations antérieures
-
-| Skill | Statut | Source du contenu | Action requise |
-|---|---|---|---|
-| `skills/b2b-personas-jtbd/SKILL.md` | 📝 TO PRODUCE | `01_b2b-personas-jtbd.md` | Reprendre + Coquille + socratique + tests |
-| `skills/b2b-lead-magnet/SKILL.md` | 📝 TO PRODUCE | `02_lead-magnet-b2b.md` | Idem |
-| `skills/b2b-cold-copy-psy/SKILL.md` | 📝 TO PRODUCE | `03_cold-copy-psy.md` | Idem |
-| `skills/b2b-reply-handling/SKILL.md` | 📝 TO PRODUCE | `07_b2b-reply-handling.md` | Idem |
-| `skills/hubspot-pipeline-b2b/SKILL.md` | 📝 TO PRODUCE | `04_hubspot-pipeline-b2b.md` | Idem |
-| `skills/lemlist-deliverability/SKILL.md` | 📝 TO PRODUCE | `05_lemlist-deliverability.md` | Idem |
-| `skills/lemlist-audit-campagne/SKILL.md` | 📝 TO PRODUCE | `06_lemlist-audit-campagne.md` | Idem |
-
-### Process pour chaque skill
-
-1. Sébastien colle le contenu source
-2. CC produit la v1 du SKILL.md (agent-skill-writer)
-3. CC génère les evals (agent-skill-tester)
-4. Si besoin, audit (agent-skill-reviewer)
-5. Commit en branche skill/{nom}
-
-Estimation : ~4 prompts CC par skill × 7 skills = **28 prompts** pour cette couche.
-
-### Skills socratiques pures (v1.2 — à concevoir)
-
-Skills qui n'ont QUE le mode socratique. Reportées en v1.2.
-
----
-
-## Couche 2 — Méta-prompts
-
-| Méta-prompt | Statut | Source | Action |
-|---|---|---|---|
-| `meta-prompts/meta-prompt-hubspot-skill-creator.md` | 📝 TO PRODUCE | Conv. antérieure | Reprendre + appliquer Coquille |
-| `meta-prompts/meta-prompt-lemlist-skill-creator.md` | 📝 TO PRODUCE | Conv. antérieure | Reprendre + appliquer Coquille |
-
-Estimation : 2 prompts CC par méta-prompt × 2 = **4 prompts**.
-
----
-
-## Couche 3 — Playbooks d'orchestration HubSpot et Lemlist
-
-**C'est la couche centrale du repo. C'est ici que vivent les ~150 prompts opérationnels.**
-
-Chaque playbook contient 8 à 15 prompts copy-paste pour Claude.ai (avec MCP HubSpot et/ou Lemlist activés), organisés en phases consommables.
-
-### 🎯 Playbooks HubSpot (8 au total)
-
-| Playbook | Statut | Prompts est. | Description |
-|---|---|---|---|
-| `playbooks/hubspot/playbook-setup-crm-outreach.md` | 📝 TO PRODUCE | 15 | Set-up complet HubSpot avant 1ère campagne outbound (déjà produit en source) |
-| `playbooks/hubspot/playbook-launch-first-campaign.md` | 💡 TO DESIGN | 12 | Lancement 1ère campagne outbound depuis HubSpot |
-| `playbooks/hubspot/playbook-weekly-pipeline-review.md` | 💡 TO DESIGN | 8 | Revue hebdo de pipeline en 5 minutes |
-| `playbooks/hubspot/playbook-deal-pipeline-design.md` | 💡 TO DESIGN | 12 | Design d'un pipeline de deals B2B from scratch |
-| `playbooks/hubspot/playbook-list-segmentation-icp.md` | 💡 TO DESIGN | 10 | Segmentation par ICP — création de smart lists |
-| `playbooks/hubspot/playbook-reporting-monthly.md` | 💡 TO DESIGN | 10 | Reporting mensuel commercial structuré |
-| `playbooks/hubspot/playbook-data-quality-fix.md` | 💡 TO DESIGN | 12 | Hygiène de données avancée (post set-up) |
-| `playbooks/hubspot/playbook-buying-committee-tracking.md` | 💡 TO DESIGN | 10 | Tracking buying committee multi-décideurs |
-
-**Total HubSpot : 8 playbooks × ~11 prompts = ~89 prompts orchestrés**
-
-### 🎯 Playbooks Lemlist (6 au total)
-
-| Playbook | Statut | Prompts est. | Description |
-|---|---|---|---|
-| `playbooks/lemlist/playbook-setup-lemlist-outreach.md` | 💡 TO DESIGN | 15 | Set-up complet Lemlist avant 1ère campagne |
-| `playbooks/lemlist/playbook-launch-first-campaign.md` | 💡 TO DESIGN | 12 | Lancement d'une campagne (de l'ICP à l'envoi) |
-| `playbooks/lemlist/playbook-audit-campaign-deep.md` | 💡 TO DESIGN | 10 | Audit profond d'une campagne sous-performante |
-| `playbooks/lemlist/playbook-deliverability-rescue.md` | 💡 TO DESIGN | 10 | Remontée d'un domaine sender en difficulté |
-| `playbooks/lemlist/playbook-ab-testing-systematic.md` | 💡 TO DESIGN | 10 | A/B testing systématique |
-| `playbooks/lemlist/playbook-lookalike-from-customers.md` | 💡 TO DESIGN | 8 | Génération leads lookalike depuis closed-won HubSpot |
-
-**Total Lemlist : 6 playbooks × ~11 prompts = ~65 prompts orchestrés**
-
-### 🎯 TOTAUX Couche 3
-
-- **14 playbooks** (8 HubSpot + 6 Lemlist)
-- **~154 prompts orchestrés** au total
-- Estimation production : ~3 prompts CC par playbook × 14 = **42 prompts CC** pour cette couche
-
----
-
-## Couche 4 — Références méthodologiques
-
-| Référence | Statut | Description |
+| Fichier | Statut | Note |
 |---|---|---|
-| `references/reference-jtbd-strategyn.md` | 💡 TO DESIGN | La méthode Ulwick JTBD complète |
-| `references/reference-rgpd-b2b-france.md` | 💡 TO DESIGN | Détail RGPD français pour cold outbound |
-| `references/reference-buying-committee-industrial.md` | 💡 TO DESIGN | Rôles types buying committee industriel B2B |
-| `references/reference-cold-email-benchmarks-2026.md` | 💡 TO DESIGN | Benchmarks open/reply/bounce 2026 par secteur |
-| `references/reference-frameworks-cold-copy.md` | 💡 TO DESIGN | PAS, BAB, AIDA, Signal-Based |
-
-Estimation : ~2 prompts CC par référence × 5 = **10 prompts** pour cette couche.
-
----
-
-## Récapitulatif effort total v1.0
-
-| Couche | Quantité | Prompts CC estimés |
-|---|---|---|
-| Couche 0 (Fondations restantes) | 3 fichiers (LICENSE, CHANGELOG, gitignore) | 2 prompts |
-| Couche 1 (Skills) | 7 skills | 28 prompts |
-| Couche 2 (Méta-prompts) | 2 méta-prompts | 4 prompts |
-| Couche 3 (Playbooks HubSpot) | 8 playbooks | 24 prompts |
-| Couche 3 (Playbooks Lemlist) | 6 playbooks | 18 prompts |
-| Couche 4 (Références) | 5 références | 10 prompts |
-| **TOTAL v1.0** | | **~86 prompts CC** |
-
-Cela représente environ **4 à 6 sessions de 2h** avec CC, étalées sur 2-3 semaines.
-
-**Côté livrable utilisateur final :**
-- 7 skills d'expertise B2B
-- 2 méta-prompts de personnalisation
-- 14 playbooks orchestrés HubSpot + Lemlist
-- ~154 prompts copy-paste prêts à l'emploi
-- 5 références méthodologiques
+| `README.md` v2 | ✅ DONE | Repositionné HubSpot+Lemlist |
+| `CLAUDE.md` v3 | ✅ DONE | Mode autonomie supervisée par lot + étage 4 |
+| `ARCHITECTURE.md` | ✅ DONE | 4 couches + Coquille/Hub |
+| `CONTENT_MANIFEST.md` v3 | ✅ DONE | Ce fichier |
+| `CONTRIBUTING.md` | ✅ DONE | — |
+| `LICENSE` | ✅ DONE | MIT |
+| `CHANGELOG.md` | ✅ DONE | Keep a Changelog FR |
+| `.gitignore` | ✅ DONE | — |
+| `shell/SHELL.md` | ✅ DONE | Coquille v1.0 |
+| `agents/agent-skill-writer.md` | ✅ DONE | — |
+| `agents/agent-skill-reviewer.md` | ✅ DONE | — |
+| `agents/agent-skill-tester.md` | ✅ DONE | — |
+| `agents/agent-socratic-mode.md` | ✅ DONE | — |
+| `agents/agent-playbook-writer.md` | ✅ DONE | **NOUVEAU v3** |
+| `evals/EVAL_FRAMEWORK.md` | ✅ DONE | — |
+| `playbooks/_TEMPLATE-playbook.md` | ✅ DONE | — |
+| `_sources/playbooks/README.md` | ✅ DONE | **NOUVEAU v3** |
+| `_sources/playbooks/playbook-setup-crm-outreach.md` | 📝 À récupérer auprès Sébastien (conv antérieure) | |
+| `_sources/playbooks/playbook-setup-lemlist-outreach.md` | ✅ DONE | Produit cette session |
+| `_sources/playbooks/playbook-launch-first-campaign-hubspot.md` | ✅ DONE | Produit cette session |
 
 ---
 
-## Plan de release suggéré
+## Couche 1 — Skills B2B (7 skills)
 
-### Phase 1 — Fondations closes (1 session, 2h)
-- LICENSE + CHANGELOG + .gitignore
-- Premier commit propre sur `main`
-- Tag v0.1
+| Skill | Statut | Effort estimé | Notes |
+|---|---|---|---|
+| `skills/b2b-cold-copy-psy/` | 🚧 WIP P3-P8 | 4-5 prompts CC restants | Lot 1 — finition en cours |
+| `skills/hubspot-pipeline-b2b/` | 💡 NATIVE | 4 prompts CC | Lot 3 |
+| `skills/lemlist-deliverability/` | 💡 NATIVE | 4 prompts CC | Lot 4 |
+| `skills/b2b-personas-jtbd/` | 💡 NATIVE | 4 prompts CC | Lot 5 |
+| `skills/b2b-lead-magnet/` | 💡 NATIVE | 4 prompts CC | Lot 5 |
+| `skills/b2b-reply-handling/` | 💡 NATIVE | 4 prompts CC | Lot 6 |
+| `skills/lemlist-audit-campagne/` | 💡 NATIVE | 4 prompts CC | Lot 6 |
 
-### Phase 2 — Skills phare + méta-prompts (2 sessions de 2h)
-- Couche 1 : 3 skills phare (cold-copy-psy, hubspot-pipeline, lemlist-deliverability)
-- Couche 2 : 2 méta-prompts
-- Tag v0.2
+Pour chaque skill : SKILL.md + references/ (si applicable) + evals/evals.json + commit en branche `skill/{nom}`.
 
-### Phase 3 — Playbooks HubSpot (2 sessions de 2h)
-- 8 playbooks HubSpot
-- Tag v0.3
-
-### Phase 4 — Playbooks Lemlist (2 sessions de 2h)
-- 6 playbooks Lemlist
-- Tag v0.4
-
-### Phase 5 — Skills restantes + références (1 session de 2h)
-- Les 4 skills B2B restantes
-- 5 références
-- Tag v1.0 → publication GitHub + post LinkedIn
-
-### Phase 6 — v1.1 socratique pure (Q3 2026)
-- Skills socratiques pures (positionnement, stratégie Q, debrief formation)
+Brief commun pour toutes les skills (à appliquer en autonomie pour chaque) :
+- Matière première : compilée par Sébastien (ou via past chats)
+- Structure : agent-skill-writer.md
+- 13 critères de qualité
+- Mode socratique calibré SPÉCIFIQUE au domaine (pas générique)
+- Étage 4 : vocabulaire MCP exact, cas FR identifiables, evals nominatifs
 
 ---
 
-## Workflow de prompt-type avec CC
+## Couche 2 — Méta-prompts (2 méta-prompts)
 
-### Pour produire une skill type "reprise depuis source"
+| Méta-prompt | Statut | Effort | Notes |
+|---|---|---|---|
+| `meta-prompts/meta-prompt-hubspot-skill-creator.md` | 💡 NATIVE | 3-4 prompts CC | Lot 7 |
+| `meta-prompts/meta-prompt-lemlist-skill-creator.md` | 💡 NATIVE | 3-4 prompts CC | Lot 7 |
 
-```
-Reprends le contenu de [skill source - je le colle ci-après].
-
-Applique :
-- agents/agent-skill-writer.md (méthode 7 étapes)
-- shell/SHELL.md (la Coquille)
-- ARCHITECTURE.md (couche concernée)
-
-Produis :
-1. Le SKILL.md dans skills/{nom-court}/SKILL.md
-2. Hérite de la Coquille (pas de redondance)
-3. Mode socratique intégré
-4. Format de sortie standardisé
-
-Ne commit pas tant que je n'ai pas validé.
-
-[contenu source]
-```
-
-### Pour produire un playbook HubSpot/Lemlist
-
-```
-Produis le playbook : {nom-du-playbook}
-
-Applique :
-- playbooks/_TEMPLATE-playbook.md (structure standard)
-- shell/SHELL.md (voix Kōeki)
-- agents/agent-socratic-mode.md (pour le toggle socratique du playbook)
-
-Cible : {HubSpot ou Lemlist} via MCP
-Persona cible : non-techniciens (commerciaux/marketeurs PME)
-Nombre de prompts visé : {X} dans le playbook
-
-Contraintes :
-- Chaque prompt cible des outils MCP réels
-- Validation humaine systématique
-- Variante "30 minutes" à la fin
-
-Ne commit pas tant que je n'ai pas validé.
-```
+Spécification : un méta-prompt qui interview l'utilisateur sur sa configuration HubSpot/Lemlist + lit son compte via MCP + génère une skill custom calibrée sur son contexte.
 
 ---
 
-## Notes importantes
+## Couche 3 — Playbooks HubSpot (8 playbooks)
 
-### Sur le maintien de ce manifest
+| Playbook | Statut | Source | Effort | Lot |
+|---|---|---|---|---|
+| `playbooks/hubspot/playbook-setup-crm-outreach.md` | 📝 SOURCE | `_sources/playbooks/playbook-setup-crm-outreach.md` (à récupérer) | 2 prompts CC | Lot 8 |
+| `playbooks/hubspot/playbook-launch-first-campaign.md` | 📝 SOURCE | `_sources/playbooks/playbook-launch-first-campaign-hubspot.md` | 2 prompts CC | Lot 8 |
+| `playbooks/hubspot/playbook-weekly-pipeline-review.md` | 💡 NATIVE | — | 3-4 prompts CC | Lot 8 |
+| `playbooks/hubspot/playbook-list-segmentation-icp.md` | 💡 NATIVE | — | 3-4 prompts CC | Lot 8 |
+| `playbooks/hubspot/playbook-deal-pipeline-design.md` | 💡 NATIVE | — | 3-4 prompts CC | Lot 9 |
+| `playbooks/hubspot/playbook-reporting-monthly.md` | 💡 NATIVE | — | 3-4 prompts CC | Lot 9 |
+| `playbooks/hubspot/playbook-data-quality-fix.md` | 💡 NATIVE | — | 3-4 prompts CC | Lot 9 |
+| `playbooks/hubspot/playbook-buying-committee-tracking.md` | 💡 NATIVE | — | 3-4 prompts CC | Lot 9 |
 
-Ce fichier doit être mis à jour à chaque commit majeur. Statuts à actualiser.
+---
 
-### Sur les statuts "TO DESIGN"
+## Couche 3 — Playbooks Lemlist (6 playbooks)
 
-Avant de produire un "TO DESIGN", CC fait un mini-cadrage (3-5 questions à Sébastien) pour définir le périmètre exact.
+| Playbook | Statut | Source | Effort | Lot |
+|---|---|---|---|---|
+| `playbooks/lemlist/playbook-setup-lemlist-outreach.md` | 📝 SOURCE | `_sources/playbooks/playbook-setup-lemlist-outreach.md` | 2 prompts CC | Lot 10 |
+| `playbooks/lemlist/playbook-launch-first-campaign.md` | 💡 NATIVE | — | 3-4 prompts CC | Lot 10 |
+| `playbooks/lemlist/playbook-audit-campaign-deep.md` | 💡 NATIVE | — | 3-4 prompts CC | Lot 10 |
+| `playbooks/lemlist/playbook-deliverability-rescue.md` | 💡 NATIVE | — | 3-4 prompts CC | Lot 11 |
+| `playbooks/lemlist/playbook-ab-testing-systematic.md` | 💡 NATIVE | — | 3-4 prompts CC | Lot 11 |
+| `playbooks/lemlist/playbook-lookalike-from-customers.md` | 💡 NATIVE | — | 3-4 prompts CC | Lot 11 |
 
-### Sur la priorité
+---
 
-L'ordre de production recommandé suit le plan de release. Mais Sébastien peut piocher à sa main.
+## Couche 4 — Références méthodologiques (5 références)
 
-### Sur le repositionnement v2
+| Référence | Statut | Effort | Lot |
+|---|---|---|---|
+| `references/reference-jtbd-strategyn.md` | 💡 NATIVE | 1-2 prompts CC | Lot 12 |
+| `references/reference-rgpd-b2b-france.md` | 💡 NATIVE | 1-2 prompts CC | Lot 12 |
+| `references/reference-buying-committee-industrial.md` | 💡 NATIVE | 1-2 prompts CC | Lot 12 |
+| `references/reference-cold-email-benchmarks-2026.md` | 💡 NATIVE | 1-2 prompts CC | Lot 12 |
+| `references/reference-frameworks-cold-copy.md` | 💡 NATIVE | 1-2 prompts CC | Lot 12 |
 
-Ce manifest a été restructuré après la première restitution de CC, qui avait correctement compris l'architecture mais sans capter l'importance centrale de HubSpot et Lemlist. La v2 met explicitement ces deux outils au cœur de la Couche 3, et passe la production de 4 à 14 playbooks pour atteindre l'objectif quantitatif (~150 prompts).
+---
+
+## Plan de lots autonomie supervisée
+
+| Lot | Composants | Branche | Validation Sébastien |
+|---|---|---|---|
+| **Lot 1** | cold-copy-psy P3-P8 | skill/b2b-cold-copy-psy | ✅ validation lot |
+| **Lot 2** | Système playbooks (CLAUDE.md v3 + manifest v3 + agent-playbook-writer + _sources/) | docs/system-playbooks-v3 | ✅ validation lot |
+| **Lot 3** | hubspot-pipeline-b2b | skill/hubspot-pipeline-b2b | ✅ validation lot |
+| **Lot 4** | lemlist-deliverability | skill/lemlist-deliverability | ✅ validation lot |
+| **Lot 5** | b2b-personas-jtbd + b2b-lead-magnet | skill/{nom} chacune | ✅ validation lot |
+| **Lot 6** | b2b-reply-handling + lemlist-audit-campagne | skill/{nom} chacune | ✅ validation lot |
+| **Lot 7** | 2 méta-prompts | meta-prompt/{nom} chacun | ✅ validation lot |
+| **Lot 8** | 4 playbooks HubSpot batch 1 (setup, launch, weekly, segmentation) | playbook/{nom} chacun | ✅ validation lot |
+| **Lot 9** | 4 playbooks HubSpot batch 2 (deal-pipeline, reporting, data-quality, buying-committee) | playbook/{nom} chacun | ✅ validation lot |
+| **Lot 10** | 3 playbooks Lemlist batch 1 (setup, launch, audit-deep) | playbook/{nom} chacun | ✅ validation lot |
+| **Lot 11** | 3 playbooks Lemlist batch 2 (deliverability-rescue, ab-testing, lookalike) | playbook/{nom} chacun | ✅ validation lot |
+| **Lot 12** | 5 références méthodologiques | reference/{nom} chacune | ✅ validation lot |
+
+12 lots, validation Sébastien en checkpoints groupés.
+
+---
+
+## Notes critiques pour CC
+
+### Sur les sources playbooks
+
+- `_sources/playbooks/playbook-setup-crm-outreach.md` n'est pas encore dans le repo (Sébastien doit le récupérer depuis une conv antérieure ou le coller). En attendant, le playbook HubSpot setup attend en attente. Si Sébastien le passe en cours de lot 8, l'intégrer.
+
+### Sur l'autonomie
+
+- Validation **par lot**, pas par prompt. Tu enchaînes en autonomie dans un lot.
+- Safety valves : interrompre si décision structurante non anticipée, source absente, conflit architecture, risque éthique/RGPD.
+- En dehors des safety valves, va jusqu'au bout du lot avant validation.
+
+### Sur l'étage 4
+
+- À chaque composant : vocabulaire MCP exact, cas FR identifiables, liens docs officielles, evals nominatifs.
+- Cohérence avec mémoire perso 4.
