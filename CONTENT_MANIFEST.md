@@ -61,7 +61,7 @@
 
 | Skill | Statut | Effort estimé | Notes |
 |---|---|---|---|
-| `skills/b2b-cold-copy-psy/` | 🚧 WIP P3-P8 | 4-5 prompts CC restants | Lot 1 — finition en cours |
+| `skills/b2b-cold-copy-psy/` | 🚧 WIP (en attente validation Sébastien) | 0 prompts CC restants | Lot 1 — production complète livrée (commit `1f20b60`). 13 retouches appliquées. Tests P5 best-effort PASS (+45 pts vs baseline). En attente review + merge skill/b2b-cold-copy-psy → dev. |
 | `skills/hubspot-pipeline-b2b/` | 💡 NATIVE | 4 prompts CC | Lot 3 |
 | `skills/lemlist-deliverability/` | 💡 NATIVE | 4 prompts CC | Lot 4 |
 | `skills/b2b-personas-jtbd/` | 💡 NATIVE | 4 prompts CC | Lot 5 |
